@@ -2,7 +2,7 @@
   "items": [
     {
       "name": "Classic Long Wallet",
-      "price": 1600,
+      "price": 1906,
       "category": "Wallet",
       "image": "/media/Long_wallet01.webp",
       "gallery": [
@@ -12,8 +12,8 @@
       "description": "\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
       "hidden": false,
-      "discount": 40,
-      "discount_type": "amount"
+      "discount": 25,
+      "discount_type": "percent"
     },
     {
       "name": "Crocodile Tote",
