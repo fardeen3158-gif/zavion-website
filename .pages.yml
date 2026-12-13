@@ -17,9 +17,11 @@ content:
           - { name: name, label: Product name, type: string, required: true }
           - { name: price, label: Price (number only), type: number, required: true }
           - { name: category, label: Category (e.g. Wallet, Belt, Bag), type: string }
-          - { name: image, label: Photo, type: image }
+          - { name: image, label: Main photo (shown in the collection), type: image }
+          - { name: gallery, label: More photos (optional, add as many as you like), type: image, list: true }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
+          - { name: slug, label: "Link name (optional, letters and dashes, e.g. long-wallet. Do not change once shared)", type: string }
 
   - name: settings
     label: Shop settings
@@ -34,4 +36,7 @@ content:
       - { name: intro, label: Home page text, type: text }
       - { name: about, label: About text, type: text }
       - { name: currency, label: Currency symbol, type: string }
+      - { name: phone, label: "Phone number shown at the top (e.g. +880 1973-161130)", type: string }
+      - { name: facebook, label: "Facebook page address (e.g. https://facebook.com/yourpage)", type: string }
+      - { name: instagram, label: "Instagram address or @handle", type: string }
       - { name: whatsapp, label: "WhatsApp number with country code, digits only", type: string }
