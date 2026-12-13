@@ -48,16 +48,13 @@
     },
     {
       "name": "Wallet and Belt Set",
-      "price": 4120,
+      "price": 4550,
       "category": "Gift Box",
       "image": "/media/Giftbox_1a.webp",
-      "gallery": [
-        "/media/Long_wallet01.webp",
-        "/media/ladies-bag.jpg"
-      ],
       "description": "Sample product 5.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
       "hidden": false,
+      "discount": 20,
       "discount_type": "percent"
     },
     {
