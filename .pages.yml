@@ -28,6 +28,8 @@ content:
     format: json
     fields:
       - { name: brand, label: Brand name, type: string, required: true }
+      - { name: logo, label: "Logo (transparent PNG or SVG)", type: image }
+      - { name: hero, label: "Home page photo (wide, optional)", type: image }
       - { name: headline, label: Home page headline, type: string }
       - { name: intro, label: Home page text, type: text }
       - { name: about, label: About text, type: text }
