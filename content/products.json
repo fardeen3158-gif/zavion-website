@@ -58,17 +58,18 @@
       "discount_type": "percent"
     },
     {
-      "name": "Slim Card Wallet",
-      "price": 1290,
-      "category": "Wallet",
-      "image": "/media/Long_wallet01.webp",
+      "name": "Croc-Effect Shoulder Bag",
+      "price": 4200,
+      "category": "Ledis Bag",
+      "image": "/media/WhatsApp Image 2026-12-14 at 01.45.05 (1).jpeg",
       "gallery": [
-        "/media/key-rings.jpeg",
-        "/media/Duffle_bag01.webp"
+        "/media/WhatsApp Image 2026-12-14 at 01.45.05 (2).jpeg",
+        "/media/WhatsApp Image 2026-12-14 at 01.45.05.jpeg"
       ],
-      "description": "Sample product 6.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
+      "description": "Genuine leather, hand finished with stitched edges. ",
       "soldout": false,
       "hidden": false,
+      "discount": 12,
       "discount_type": "percent"
     }
   ]
