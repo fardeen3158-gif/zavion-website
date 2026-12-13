@@ -17,19 +17,19 @@
       "soldout": false
     },
     {
-      "name": "Formal Belt",
-      "price": 1200,
-      "category": "Belt",
-      "image": "/media/belt.svg",
-      "description": "Sample product. Replace with your own details.",
+      "name": "Key Ring ",
+      "price": 280,
+      "category": "Key Ring ",
+      "image": "/media/WhatsApp Image 2026-12-13 at 19.20.35.jpeg",
+      "description": "Exclusive Leather key rings for you everyday life .",
       "soldout": false
     },
     {
-      "name": "Office Messenger Bag",
-      "price": 4500,
-      "category": "Bag",
-      "image": "/media/bag.svg",
-      "description": "Sample product. Replace with your own details.",
+      "name": "Heritage Crocodile-Texture Duffle Bag",
+      "price": 6490,
+      "category": "Travel Bag ",
+      "image": "/media/Duffle_bag01.webp",
+      "description": "Handcrafted from rich crocodile-embossed genuine leather with spacious compartments, the ZAVION Heritage Duffle is built to endure every journey and grow better with age—made to be carried.",
       "soldout": true
     },
     {
