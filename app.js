@@ -25,6 +25,31 @@ const price = (value) => `${settings.currency || ""} ${Number(value).toLocaleStr
 const slugify = (text) => clean(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const src = (path) => (path ? encodeURI(path) : "");
 const waNumber = () => String(settings.whatsapp || "").replace(/\D/g, "");
+const isHidden = (p) => p.hidden === true || String(p.hidden).toLowerCase() === "true";
+
+// Works out the discounted price. discount_type is "percent" (default) or "amount".
+function applyDiscount(p) {
+  const base = Number(p.price) || 0;
+  const d = Number(p.discount) || 0;
+  let final = base;
+  let label = "";
+  if (d > 0 && base > 0) {
+    if (p.discount_type === "amount") {
+      if (d < base) { final = base - d; label = `${price(d)} OFF`; }
+    } else if (d < 100) {
+      final = Math.round(base * (1 - d / 100));
+      label = `${+d.toFixed(1)}% OFF`;
+    }
+  }
+  return { final, label, sale: final < base, saved: base - final };
+}
+
+function priceNode(p, className = "price") {
+  const node = element(className.startsWith("pv") ? "p" : "span", className);
+  node.append(element("span", "now", price(p.final)));
+  if (p.sale) node.append(element("del", "was", price(p.price)));
+  return node;
+}
 const productUrl = (p) => `${location.origin}${location.pathname}#product-${p.slug}`;
 
 const element = (tag, className, text) => {
@@ -75,9 +100,12 @@ function productCard(p, index) {
   image.height = 500;
   image.loading = "lazy";
   image.decoding = "async";
-  card.append(image);
+  const thumb = element("span", "thumb");
+  thumb.append(image);
+  if (p.sale) thumb.append(element("span", "badge", p.label));
+  card.append(thumb);
   if (p.category) card.append(element("span", "cat", p.category));
-  card.append(element("span", "name", p.name), element("span", "price", price(p.price)));
+  card.append(element("span", "name", p.name), priceNode(p));
   if (p.soldout) card.append(element("span", "sold", "Sold out"));
   return card;
 }
@@ -181,7 +209,10 @@ let photoIndex = 0;
 function updateOrderLink() {
   if (!current) return;
   const note = clean($("#product-view .pv-notebox").value);
-  const text = `Hello ${settings.brand}, I want to order: ${current.name} (${price(current.price)})` +
+  const cost = current.sale
+    ? `${price(current.final)} — ${current.label}, was ${price(current.price)}`
+    : price(current.price);
+  const text = `Hello ${settings.brand}, I want to order: ${current.name} (${cost})` +
     (note ? `\nNote: ${note}` : "") + `\n${productUrl(current)}`;
   $("#product-view .pv-order").href = `https://wa.me/${waNumber()}?text=` + encodeURIComponent(text);
 }
@@ -246,7 +277,7 @@ function showProduct(p) {
     $(".trail", root).textContent = "";
     if (!$(".missing", root)) {
       const missing = element("div", "missing");
-      missing.append(element("h2", "", "Product not found"), element("p", "", "This product may have been removed or renamed."));
+      missing.append(element("h2", "", "Product not found"), element("p", "", "This product is not available right now."));
       root.append(missing);
     }
     document.title = `Not found — ${settings.brand || "Zavion"}`;
@@ -258,7 +289,9 @@ function showProduct(p) {
   showPhotos(p);
   $(".pv-cat", root).textContent = p.category;
   $(".pv-name", root).textContent = p.name;
-  $(".pv-price", root).textContent = price(p.price);
+  const pvPrice = $(".pv-price", root);
+  pvPrice.replaceChildren(element("span", "now", price(p.final)));
+  if (p.sale) pvPrice.append(element("del", "was", price(p.price)), element("span", "save", (p.discount_type === "amount" ? `You save ${price(p.saved)}` : `${p.label} · You save ${price(p.saved)}`)));
   $(".pv-desc", root).textContent = p.description || "";
   $(".trail", root).textContent = [p.category, p.name].filter(Boolean).join("  /  ");
   document.title = `${p.name} — ${settings.brand || "Zavion"}`;
@@ -340,7 +373,7 @@ Promise.all([load("content/settings.json"), load("content/products.json")])
   .then(([shop, data]) => {
     settings = shop;
     products = (data.items || [])
-      .filter((p) => clean(p.name))
+      .filter((p) => clean(p.name) && !isHidden(p))
       .map((p) => {
         const name = clean(p.name);
         const category = clean(p.category);
@@ -350,7 +383,7 @@ Promise.all([load("content/settings.json"), load("content/products.json")])
         const gallery = (Array.isArray(p.gallery) ? p.gallery : []).map(clean).filter(Boolean);
         const image = clean(p.image) || gallery[0] || "";
         const photos = [...new Set([image, ...gallery].filter(Boolean))];
-        const item = { ...p, image, photos, name, category, description, slug, hay: `${name} ${category} ${description}`.toLowerCase() };
+        const item = { ...p, ...applyDiscount(p), image, photos, name, category, description, slug, hay: `${name} ${category} ${description}`.toLowerCase() };
         bySlug.set(slug, item);
         return item;
       });
