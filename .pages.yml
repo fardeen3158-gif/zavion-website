@@ -21,6 +21,16 @@ content:
           - { name: gallery, label: More photos (optional, add as many as you like), type: image, list: true }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
+          - { name: hidden, label: "Deactivate this product (tick to hide it from the website)", type: boolean }
+          - { name: discount, label: "Discount (optional, number only, e.g. 20)", type: number }
+          - name: discount_type
+            label: Discount type
+            type: select
+            default: percent
+            options:
+              values:
+                - { value: percent, label: "Percent (%) off" }
+                - { value: amount, label: "Fixed amount off" }
           - { name: slug, label: "Link name (optional, letters and dashes, e.g. long-wallet. Do not change once shared)", type: string }
 
   - name: settings
