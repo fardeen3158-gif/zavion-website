@@ -1,11 +1,11 @@
 {
   "items": [
     {
-      "name": "Classic Bifold Wallet",
-      "price": 950,
+      "name": "Classic Long Wallet ",
+      "price": 1640,
       "category": "Wallet",
-      "image": "/media/wallet.svg",
-      "description": "Sample product. Replace with your own details.",
+      "image": "/media/Long_wallet01.webp",
+      "description": "Crocodile Embossed Long Wallet – Antique Brown\nThis slim long wallet is made from brown leather with a bold crocodile hornback emboss and a hand-burnished black finish. Stitched edges keep it strong, and it fits notes, cards and essentials neatly. It's a rugged, classic piece for everyday carry or as a gift.",
       "soldout": false
     },
     {
