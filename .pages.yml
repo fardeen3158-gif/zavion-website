@@ -1,0 +1,35 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: content/products.json
+    format: json
+    fields:
+      - name: items
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Product name, type: string, required: true }
+          - { name: price, label: Price (number only), type: number, required: true }
+          - { name: category, label: Category (e.g. Wallet, Belt, Bag), type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: description, label: Description, type: text }
+          - { name: soldout, label: Sold out, type: boolean }
+
+  - name: settings
+    label: Shop settings
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - { name: brand, label: Brand name, type: string, required: true }
+      - { name: headline, label: Home page headline, type: string }
+      - { name: intro, label: Home page text, type: text }
+      - { name: about, label: About text, type: text }
+      - { name: currency, label: Currency symbol, type: string }
+      - { name: whatsapp, label: "WhatsApp number with country code, digits only", type: string }
