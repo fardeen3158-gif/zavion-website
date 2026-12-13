@@ -15,10 +15,10 @@ content:
         list: true
         fields:
           - { name: name, label: Product name, type: string, required: true }
-          - { name: price, label: Price (number only), type: number, required: true }
-          - { name: category, label: Category (e.g. Wallet, Belt, Bag), type: string }
-          - { name: image, label: Main photo (shown in the collection), type: image }
-          - { name: gallery, label: More photos (optional, add as many as you like), type: image, list: true }
+          - { name: price, label: "Price (number only)", type: number, required: true }
+          - { name: category, label: "Category (e.g. Wallet, Belt, Bag)", type: string }
+          - { name: image, label: "Main photo (shown in the collection)", type: image }
+          - { name: gallery, label: "More photos (optional, add as many as you like)", type: image, options: { multiple: true } }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
           - { name: hidden, label: "Deactivate this product (tick to hide it from the website)", type: boolean }
@@ -26,7 +26,6 @@ content:
           - name: discount_type
             label: Discount type
             type: select
-            default: percent
             options:
               values:
                 - { value: percent, label: "Percent (%) off" }
