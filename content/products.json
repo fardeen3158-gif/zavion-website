@@ -20,10 +20,6 @@
       "price": 3570,
       "category": "Ladies Bag",
       "image": "/media/ladies-bag.jpg",
-      "gallery": [
-        "/media/key-rings.jpeg",
-        "/media/Duffle_bag01.webp"
-      ],
       "description": "Sample product 2.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
       "hidden": false,
