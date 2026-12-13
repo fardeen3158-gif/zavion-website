@@ -1,44 +1,8 @@
 {
   "items": [
-    {
-      "name": "Classic Long Wallet ",
-      "price": 1640,
-      "category": "Wallet",
-      "image": "/media/Long_wallet01.webp",
-      "description": "Crocodile Embossed Long Wallet – Antique Brown\nThis slim long wallet is made from brown leather with a bold crocodile hornback emboss and a hand-burnished black finish. Stitched edges keep it strong, and it fits notes, cards and essentials neatly. It's a rugged, classic piece for everyday carry or as a gift.",
-      "soldout": false
-    },
-    {
-      "name": "Crocodile Texture Ladies Handbag",
-      "price": 4290,
-      "category": "Ladies Bag ",
-      "image": "/media/ladies bag.jpg",
-      "description": "Crocodile Embossed Leather Handbag\nA structured leather tote with a bold croc-embossed finish and sturdy top handles. It's stylish, roomy and good for work or evenings out.",
-      "soldout": false
-    },
-    {
-      "name": "Key Ring ",
-      "price": 280,
-      "category": "Key Ring ",
-      "image": "/media/WhatsApp Image 2026-12-13 at 19.20.35.jpeg",
-      "description": "Exclusive Leather key rings for you everyday life .",
-      "soldout": false
-    },
-    {
-      "name": "Heritage Crocodile-Texture Duffle Bag",
-      "price": 6490,
-      "category": "Travel Bag ",
-      "image": "/media/Duffle_bag01.webp",
-      "description": "Handcrafted from rich crocodile-embossed genuine leather with spacious compartments, the ZAVION Heritage Duffle is built to endure every journey and grow better with age—made to be carried.",
-      "soldout": true
-    },
-    {
-      "name": "Gift Box for your loved ones & Corporate gifts ",
-      "price": 3490,
-      "category": "Gift Box ",
-      "image": "/media/Giftbox_1a.webp",
-      "description": "Handcrafted ZAVION genuine leather gift set featuring a long wallet, money bag, and belt in a sleek black box.",
-      "soldout": false
-    }
+    { "name": "Classic Bifold Wallet", "price": 950, "category": "Wallet", "image": "/media/wallet.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Slim Card Holder", "price": 550, "category": "Wallet", "image": "/media/card-holder.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Formal Belt", "price": 1200, "category": "Belt", "image": "/media/belt.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Office Messenger Bag", "price": 4500, "category": "Bag", "image": "/media/bag.svg", "description": "Sample product. Replace with your own details.", "soldout": true }
   ]
 }
