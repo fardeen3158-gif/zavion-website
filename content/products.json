@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "name": "Classic Bifold Wallet", "price": 950, "category": "Wallet", "image": "/media/wallet.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Slim Card Holder", "price": 550, "category": "Wallet", "image": "/media/card-holder.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Formal Belt", "price": 1200, "category": "Belt", "image": "/media/belt.svg", "description": "Sample product. Replace with your own details.", "soldout": false },
+    { "name": "Office Messenger Bag", "price": 4500, "category": "Bag", "image": "/media/bag.svg", "description": "Sample product. Replace with your own details.", "soldout": true }
+  ]
+}

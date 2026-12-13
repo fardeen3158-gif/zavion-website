@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zavion — Leather Goods</title>
+  <meta name="description" content="Zavion leather goods. Browse products and order on WhatsApp.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#" data-text="brand">Zavion</a>
+    <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1 data-text="headline"></h1>
+      <p data-text="intro"></p>
+      <a class="button" href="#shop">View products</a>
+    </section>
+    <section id="shop">
+      <h2>Our products</h2>
+      <div id="filters"></div>
+      <p id="status">Loading products…</p>
+      <div id="grid"></div>
+    </section>
+    <section id="about">
+      <h2>About us</h2>
+      <p data-text="about"></p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> <span data-text="brand">Zavion</span></footer>
+  <dialog id="detail">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <div>
+      <h3></h3>
+      <p class="price"></p>
+      <p class="description"></p>
+      <a class="button order" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <p class="note"></p>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
