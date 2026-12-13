@@ -77,6 +77,25 @@ Promise.all([load("content/settings.json"), load("content/products.json")])
     for (const node of document.querySelectorAll("[data-text]")) {
       node.textContent = settings[node.dataset.text] || "";
     }
+    if (settings.logo) {
+      const logo = document.createElement("img");
+      logo.src = settings.logo;
+      logo.alt = settings.brand;
+      $("header .logo").replaceChildren(logo);
+      const icon = document.createElement("link");
+      icon.rel = "icon";
+      icon.href = settings.logo;
+      document.head.append(icon);
+    }
+    if (settings.hero) {
+      $(".hero").style.backgroundImage =
+        `linear-gradient(rgb(20 14 10 / .55), rgb(20 14 10 / .7)), url("${encodeURI(settings.hero)}")`;
+    }
+    const number = String(settings.whatsapp || "").replace(/\D/g, "");
+    if (number) {
+      $("#contact a").href = `https://wa.me/${number}`;
+      $("#contact").hidden = false;
+    }
     showFilters();
     showProducts("");
   })
