@@ -11,7 +11,7 @@
       ],
       "description": "\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
-      "hidden": true,
+      "hidden": false,
       "discount": 30,
       "discount_type": "percent"
     },
