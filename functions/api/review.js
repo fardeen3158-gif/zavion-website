@@ -9,6 +9,13 @@
 //   TURNSTILE_SITE_KEY  (Text)    Turnstile widget site key
 //   GITHUB_REPO         (Text)    fardeen3158-gif/zavion-website   (optional, this is the default)
 //   GITHUB_BRANCH       (Text)    main                              (optional, this is the default)
+//   MAX_WAITING         (Text)    30  most reviews waiting for approval at once (optional, default 30)
+//
+// Safety limits:
+//   - Every review must pass Cloudflare Turnstile, so bots are stopped before anything is saved.
+//   - If MAX_WAITING reviews are already waiting (Hide ticked), new ones are refused until you
+//     approve or delete some in Pages CMS. This caps GitHub saves and Cloudflare builds.
+//   - The same review text sent twice is saved only once.
 
 const FILE = "content/reviews.json";
 const json = (data, status = 200) =>
@@ -64,6 +71,11 @@ async function saveReview(env, review) {
       throw new Error(`GitHub read failed (${current.status})`);
     }
     if (!Array.isArray(data.items)) data.items = [];
+    const waiting = data.items.filter((r) => r && (r.hidden === true || String(r.hidden).toLowerCase() === "true")).length;
+    const limit = Math.max(1, Number(env.MAX_WAITING) || 30);
+    if (waiting >= limit) return "full";
+    const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+    if (data.items.some((r) => r && same(r.text, review.text) && same(r.name, review.name))) return "duplicate";
     data.items.push(review);
 
     const put = await github(env, `contents/${FILE}`, {
@@ -75,7 +87,7 @@ async function saveReview(env, review) {
         ...(sha ? { sha } : {}),
       }),
     });
-    if (put.ok) return;
+    if (put.ok) return "saved";
     if (put.status !== 409 && put.status !== 422) throw new Error(`GitHub save failed (${put.status})`);
   }
   throw new Error("GitHub save failed after retry");
@@ -115,11 +127,15 @@ export async function onRequestPost({ request, env }) {
     .catch(() => ({ success: false }));
   if (!check.success) return json({ ok: false, error: "Could not confirm you are not a robot. Please try again." }, 403);
 
+  let result;
   try {
-    await saveReview(env, review);
+    result = await saveReview(env, review);
   } catch (error) {
     console.error(error);
     return json({ ok: false, error: "Sorry, your review could not be sent right now." }, 502);
   }
-  return json({ ok: true });
+  if (result === "full") {
+    return json({ ok: false, error: "We are receiving a lot of reviews right now. Please try again later." }, 429);
+  }
+  return json({ ok: true }); // "saved", or "duplicate" (already received, nothing new saved)
 }
