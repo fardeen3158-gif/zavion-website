@@ -141,10 +141,19 @@
             <label class="note-field"><span>Product you bought <small>(optional)</small></span><input id="r-product" type="text" maxlength="80" list="r-products"></label>
             <datalist id="r-products"></datalist>
             <label class="note-field"><span>Your review</span><textarea id="r-text" rows="4" maxlength="800" placeholder="How do you like it? Quality, finish, delivery…"></textarea></label>
-            <p class="r-help">Your review is sent to us on WhatsApp. You can attach a photo there too. We add reviews to the website after reading them.</p>
+            <label class="r-hp" aria-hidden="true">Website <input id="r-website" type="text" tabindex="-1" autocomplete="off"></label>
+            <p class="r-help" id="r-help">Your review is sent to us on WhatsApp. You can attach a photo there too. We add reviews to the website after reading them.</p>
+            <div id="r-turnstile" hidden></div>
             <p class="c-error" id="r-error" role="alert"></p>
             <a class="button pv-order" id="r-send" target="_blank" rel="noopener">Send review on WhatsApp</a>
+            <button class="button pv-order" id="r-submit" type="submit" hidden>Submit review</button>
           </form>
+          <div class="r-done" id="r-done" role="status" hidden>
+            <span class="r-done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9A4.9 4.9 0 0 1 11.1 6l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9Z" fill="currentColor"/></svg></span>
+            <p class="r-done-title">Thank you so much!</p>
+            <p>Your review is truly valuable to us. Every word you share helps Zavion grow and helps others choose with confidence.</p>
+            <p class="r-done-sign">We are grateful you took the time. It will appear on our website soon.</p>
+          </div>
         </div>
       </section>
 

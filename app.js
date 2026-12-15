@@ -761,13 +761,86 @@ function setupReviews(data) {
     send.href = `https://wa.me/${number}?text=` + encodeURIComponent(message);
   }
   for (const id of ["#r-name", "#r-city", "#r-product", "#r-text"]) $(id).addEventListener("input", update);
-  send.addEventListener("click", (e) => {
+  const missingText = () => {
     const need = [!rating && "a star rating", !field("#r-name") && "your name", !field("#r-text") && "your review"].filter(Boolean);
-    if (!need.length) return;
+    return need.length ? `Please add ${need.length > 1 ? need.slice(0, -1).join(", ") + " and " + need.at(-1) : need[0]}.` : "";
+  };
+  send.addEventListener("click", (e) => {
+    const problem = missingText();
+    if (!problem) return;
     e.preventDefault();
-    $("#r-error").textContent = `Please add ${need.length > 1 ? need.slice(0, -1).join(", ") + " and " + need.at(-1) : need[0]}.`;
+    $("#r-error").textContent = problem;
   });
-  form.addEventListener("submit", (e) => e.preventDefault());
+
+  /* Direct review inbox (Cloudflare). If it is set up, reviews go straight to Pages CMS
+     with "Hide" ticked; otherwise the form keeps sending on WhatsApp. */
+  let direct = false, widget = null, token = "";
+  const submit = $("#r-submit");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!direct) return;
+    const problem = missingText();
+    if (problem) { $("#r-error").textContent = problem; return; }
+    if (!token) { $("#r-error").textContent = "Please wait a moment for the security check, then try again."; return; }
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    try {
+      const response = await fetch("/api/review", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          rating, token,
+          name: field("#r-name"), city: field("#r-city"), product: field("#r-product"), text: field("#r-text"),
+          website: field("#r-website"),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || "Your review could not be sent.");
+      form.hidden = true;
+      open.hidden = true;
+      $("#r-done").hidden = false;
+    } catch (error) {
+      $("#r-error").textContent = error.message + (number ? " You can also send it on WhatsApp." : "");
+      send.hidden = !number; // offer WhatsApp as a backup
+      if (window.turnstile && widget != null) { window.turnstile.reset(widget); token = ""; }
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Submit review";
+    }
+  });
+
+  fetch("/api/review", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((info) => {
+      if (!info?.enabled || !info.siteKey) return;
+      direct = true;
+      $(".r-write", section).hidden = false;
+      send.hidden = true;
+      submit.hidden = false;
+      $("#r-help").textContent = "We read every review before it appears on the website.";
+      const box = $("#r-turnstile");
+      box.hidden = false;
+      const render = () => {
+        widget = window.turnstile.render(box, {
+          sitekey: info.siteKey,
+          theme: "light",
+          callback: (t) => { token = t; },
+          "expired-callback": () => { token = ""; },
+          "error-callback": () => { token = ""; },
+        });
+      };
+      // Load the security check only when the customer opens the form.
+      open.addEventListener("click", () => {
+        if (widget != null || form.hidden) return;
+        if (window.turnstile) return render();
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.onload = render;
+        document.head.append(script);
+      });
+    })
+    .catch(() => {});
   update();
 }
 
