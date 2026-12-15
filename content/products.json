@@ -128,6 +128,16 @@
       "description": "Crafted from 100% premium original cow leather, this luxury 2-piece set features a structured top-handle handbag and a matching slim ladies' wallet. With a rich pebbled texture, elegant gold turn-lock clasp, and signature Zavion emblem, it brings effortless elegance and organised storage to work, parties, and everyday wear.\nHighlights:\n-100% Premium Grain Cow Leather – Naturally luxurious, rich texture, and highly durable\n-Complete 2-Piece Set – Includes a structured luxury handbag and a matching slim wallet\n-Signature Gold Hardware – Elegant gold-toned turn-lock clasp and accents",
       "soldout": false,
       "hidden": false
+    },
+    {
+      "name": "Imperial Croc Structured Handbag",
+      "price": 4750,
+      "category": "Ladies Bag",
+      "description": "Crafted from 100% genuine crocodile-embossed leather, this structured tote blends bold texture with executive elegance. Features dual rolled top handles, a secure zip closure, and a spacious interior that easily fits daily essentials. Perfect for work, travel, and formal events.\nHighlights:\n100% Genuine Croco-Embossed Leather – Rich, sculpted texture with a durable luxury finish\n\nStructured & Spacious Silhouette – Easily holds a laptop, files, and daily essentials\n\nRolled Top Handles with Keeper Strap – Comfortable grip and polished executive styling\n\nSecure Zip-Top Closure – Keeps valuables safe while on the move",
+      "soldout": false,
+      "hidden": false,
+      "discount": 5,
+      "discount_type": "percent"
     }
   ]
 }
