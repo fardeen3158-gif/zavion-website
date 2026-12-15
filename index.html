@@ -34,7 +34,7 @@
 
   <header>
     <a class="logo" href="#top" data-text="brand">Zavion</a>
-    <nav><a href="#shop">Collection</a><a href="#about">Our story</a></nav>
+    <nav><a href="#shop">Collection</a><a href="#custom" data-nav="custom" hidden>Custom order</a><a href="#about">Our story</a></nav>
   </header>
 
   <main id="top">
@@ -44,6 +44,12 @@
         <h1 data-text="headline"></h1>
         <p data-text="intro"></p>
         <a class="button" href="#shop">Explore the collection</a>
+        <div class="slides" aria-hidden="true"></div>
+        <div class="slide-ctrl" hidden>
+          <button class="sl-prev" type="button" aria-label="Previous background">‹</button>
+          <div class="dots" role="group" aria-label="Background slides"></div>
+          <button class="sl-next" type="button" aria-label="Next background">›</button>
+        </div>
       </section>
 
       <section id="shop">
@@ -59,6 +65,45 @@
         <p id="count"></p>
         <div id="grid"></div>
         <nav id="pager" aria-label="Pages" hidden></nav>
+      </section>
+
+      <section id="custom" hidden>
+        <h2 data-custom="title"></h2>
+        <p class="c-intro" data-custom="intro"></p>
+        <p class="c-time"><span>Delivery time</span><strong data-custom="delivery"></strong></p>
+
+        <div class="c-how">
+          <h3>How it works</h3>
+          <ol id="c-steps"></ol>
+        </div>
+
+        <form id="c-form" novalidate>
+          <fieldset id="c-types-set">
+            <legend><b>1</b> Choose a product</legend>
+            <div class="c-chips" id="c-types"></div>
+          </fieldset>
+          <fieldset id="c-leathers-set">
+            <legend><b>2</b> Choose a leather</legend>
+            <div class="c-leathers" id="c-leathers"></div>
+          </fieldset>
+          <fieldset id="c-colours-set">
+            <legend><b>3</b> Choose a colour</legend>
+            <div class="c-colours" id="c-colours"></div>
+          </fieldset>
+          <fieldset>
+            <legend><b>4</b> Tell us the details</legend>
+            <label class="note-field c-notes">
+              <span>Notes and instructions</span>
+              <textarea id="c-notebox" maxlength="1000" rows="5" placeholder="Size or measurements, number of card slots, initials to engrave, stitching colour, delivery address, when you need it…"></textarea>
+            </label>
+          </fieldset>
+          <div class="c-submit">
+            <p class="c-summary" id="c-summary"></p>
+            <p class="c-error" id="c-error" role="alert"></p>
+            <a class="button pv-order" id="c-order" target="_blank" rel="noopener">Send custom order on WhatsApp</a>
+            <p class="pv-note" id="c-note"></p>
+          </div>
+        </form>
       </section>
 
       <section id="about">

@@ -1,0 +1,42 @@
+{
+  "enabled": true,
+  "title": "Custom Order",
+  "intro": "Want something made just for you? Choose the product, the leather and the colour, tell us the details, and we will make it by hand.",
+  "delivery": "2 to 3 weeks, depending on the order",
+  "instructions": "Choose the product you want us to make.\nPick a leather sample and a colour.\nWrite your size, measurements, initials to engrave or any other details in the notes.\nTap the button to send your order to us on WhatsApp.\nWe will reply to confirm the design, price and delivery date before we start making it.",
+  "types": [
+    "Wallet",
+    "Card Holder",
+    "Belt",
+    "Ladies Bag",
+    "Backpack",
+    "Travel Bag",
+    "Key Ring",
+    "Something else"
+  ],
+  "leathers": [
+    {
+      "name": "Croc-Embossed",
+      "image": "/media/samples/croc-black.jpg",
+      "description": "Genuine cow leather pressed with a bold crocodile pattern."
+    },
+    {
+      "name": "Antique Croc",
+      "image": "/media/samples/croc-brown.jpg",
+      "description": "Deep crocodile texture, hand-shaded so the scales stand out."
+    },
+    {
+      "name": "Pebbled Grain",
+      "image": "/media/samples/pebbled-tan.jpg",
+      "description": "Soft, textured cow leather that hides scratches and ages well."
+    }
+  ],
+  "colours": [
+    { "name": "Black", "hex": "#1b1714" },
+    { "name": "Dark Brown", "hex": "#4a2c1d" },
+    { "name": "Chocolate", "hex": "#6b3a26" },
+    { "name": "Tan", "hex": "#b06a32" },
+    { "name": "Maroon", "hex": "#5e1b22" },
+    { "name": "Navy", "hex": "#1f2a44" }
+  ]
+}
