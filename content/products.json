@@ -71,6 +71,19 @@
       "hidden": false,
       "discount": 12,
       "discount_type": "percent"
+    },
+    {
+      "name": "Bella Tote Bag ",
+      "price": 5000,
+      "category": "Ladies Bag",
+      "image": "/media/WhatsApp Image 2026-12-15 at 20.08.29.jpeg",
+      "gallery": [
+        "/media/WhatsApp Image 2026-12-15 at 20.08.30 (1).jpeg",
+        "/media/WhatsApp Image 2026-12-15 at 20.08.30.jpeg"
+      ],
+      "description": "100% Genuine Cow Leather. Experience the look and feel of luxury at just a fraction of the price — approximately 10% of high-end designer bag pricing.\n\nClassic. Chic. Effortlessly timeless.\n\nAvailable for pre-order at ZAVION.",
+      "soldout": false,
+      "hidden": false
     }
   ]
 }
