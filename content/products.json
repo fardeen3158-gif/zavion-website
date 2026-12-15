@@ -103,6 +103,18 @@
       "hidden": false,
       "discount": 10,
       "discount_type": "percent"
+    },
+    {
+      "name": "DLEX Croco-Chic Leather Tote",
+      "price": 3690,
+      "image": "/media/Gemini_Generated_Image_ktvanlktvanlktva (2).jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_ktvanlktvanlktva.jpeg",
+        "/media/Gemini_Generated_Image_ktvanlktvanlktva (1).jpeg"
+      ],
+      "description": "Premium Croc-Embossed Leather – Rich, glossy texture that stands out\n\nSpacious Interior – Easily fits a tablet, laptop, makeup pouch, and daily essentials\n\nSecure Top Zip Closure – Keeps all your belongings safe on the go\n\nComfortable Shoulder Straps – Perfect length for effortless all-day carrying",
+      "soldout": false,
+      "hidden": false
     }
   ]
 }
