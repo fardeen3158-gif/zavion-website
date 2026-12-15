@@ -10,7 +10,7 @@
         "/media/WhatsApp Image 2026-12-14 at 01.02.37.jpeg"
       ],
       "description": "\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
-      "soldout": true,
+      "soldout": false,
       "hidden": false,
       "discount": 30,
       "discount_type": "percent"
