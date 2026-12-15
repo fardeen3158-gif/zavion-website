@@ -88,6 +88,21 @@
       "description": "100% Genuine Cow Leather. Experience the look and feel of luxury at just a fraction of the price — approximately 10% of high-end designer bag pricing.\n\nClassic. Chic. Effortlessly timeless.\n\nAvailable for pre-order at ZAVION.",
       "soldout": false,
       "hidden": false
+    },
+    {
+      "name": "ProFlex Genuine Leather Expandable Bag",
+      "price": 5190,
+      "category": "Bag Pack ",
+      "image": "/media/Gemini_Generated_Image_83cndd83cndd83cn.jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_83cndd83cndd83cn (3).jpeg",
+        "/media/Gemini_Generated_Image_83cndd83cndd83cn (6).jpeg"
+      ],
+      "description": "100% Genuine Leather – Premium quality, durable, and stylish\n\n3 Main Compartments + 1 Front Pocket – Easily organizes laptop, files, and essentials\n\n2-Inch Middle Extender Chain – Instantly expands 2 inches extra for emergencies\n\nPerfect for Work, Travel & Daily Use – Compact enough for commutes, spacious for travel",
+      "soldout": false,
+      "hidden": false,
+      "discount": 10,
+      "discount_type": "percent"
     }
   ]
 }
