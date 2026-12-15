@@ -10,7 +10,7 @@ const state = { category: "", q: "", page: 1 };
 let view = null;      // "home" | "product"
 let homeScroll = 0;   // where the visitor was on the collection before opening a product
 let depth = 0;        // product pages opened since the collection (for the Back button)
-let wantShop = false; // Back button fallback: jump to the collection heading
+let wantTarget = "";  // section to jump to when leaving a product page (Back button or a menu link)
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
@@ -317,7 +317,7 @@ function showProduct(p) {
 $("#product-view .back").addEventListener("click", () => {
   const steps = history.state?.depth || 0;
   if (steps > 0) history.go(-steps);
-  else { wantShop = true; location.hash = "#shop"; }
+  else { wantTarget = "#shop"; location.hash = "#shop"; }
 });
 
 $("#product-view .share").addEventListener("click", async () => {
@@ -327,6 +327,27 @@ $("#product-view .share").addEventListener("click", async () => {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: p.name, url: productUrl(p) });
     else { await navigator.clipboard.writeText(productUrl(p)); toast("Link copied"); }
   } catch { /* cancelled */ }
+});
+
+/* ---------- phone menu (☰) ---------- */
+{
+  const header = $("header");
+  const button = $(".menu-btn");
+  const setOpen = (open) => {
+    header.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  button.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+  $("#site-nav").addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target)) setOpen(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+}
+
+// A menu link (Collection, Custom order, Our story) clicked on a product page opens that section.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest?.('a[href^="#"]');
+  if (link && view === "product" && !link.getAttribute("href").startsWith("#product-")) wantTarget = link.getAttribute("href");
 });
 
 /* ---------- routing: #product-<slug> shows a product page, anything else shows the home page ---------- */
@@ -357,20 +378,410 @@ function route() {
   $("#home").hidden = false;
   document.title = `${settings.brand || "Zavion"} — Leather Goods`;
   if (previous === "product") {
-    if (wantShop) $("#shop").scrollIntoView({ behavior: "instant" });
+    const target = wantTarget && $(wantTarget);
+    if (target) target.scrollIntoView({ behavior: "instant" });
     else scrollTo({ top: homeScroll, behavior: "instant" });
-    wantShop = false;
+    wantTarget = "";
   } else if (previous === null) {
     const target = location.hash.length > 1 ? $(location.hash) : null;
     if (target) target.scrollIntoView();
   }
 }
 
+/* ---------- home page background slides (photos and short videos) ---------- */
+const isVideo = (path) => /\.(mp4|webm|m4v|mov)$/i.test(path);
+
+function setupSlides(data) {
+  let list = (Array.isArray(data?.slides) ? data.slides : []).map(clean).filter(Boolean);
+  if (!list.length && clean(settings.hero)) list = [clean(settings.hero)];
+  if (!list.length) return;
+
+  const hero = $(".hero");
+  const box = $(".slides", hero);
+  const dots = $(".dots", hero);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seconds = Math.min(Math.max(Number(data?.seconds) || 4, 2), 60);
+  let index = 0;
+  let timer = null;
+
+  const slides = list.map((path, i) => {
+    let node;
+    if (isVideo(path)) {
+      node = document.createElement("video");
+      node.muted = true;
+      node.defaultMuted = true;
+      node.playsInline = true;
+      node.setAttribute("muted", "");
+      node.setAttribute("playsinline", "");
+      node.loop = list.length === 1;
+      node.preload = i === 0 ? "auto" : "metadata";
+      node.src = src(path);
+      node.addEventListener("ended", () => { if (slides[index] === node) go(index + 1); });
+    } else {
+      node = document.createElement("img");
+      node.alt = "";
+      node.decoding = "async";
+      if (i === 0) { node.src = src(path); node.fetchPriority = "high"; }
+      else node.dataset.src = src(path); // loaded a moment later so the first photo shows fast
+    }
+    node.className = "slide";
+    box.append(node);
+    return node;
+  });
+  hero.classList.add("has-slides");
+
+  const loadAll = () => slides.forEach((n) => { if (n.dataset.src) { n.src = n.dataset.src; delete n.dataset.src; } });
+  if (document.readyState === "complete") setTimeout(loadAll, 600);
+  else addEventListener("load", () => setTimeout(loadAll, 600), { once: true });
+
+  const many = slides.length > 1;
+  $(".slide-ctrl", hero).hidden = !many;
+  dots.replaceChildren(...(many ? slides : []).map((_, n) => {
+    const b = element("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Show background ${n + 1} of ${slides.length}`);
+    b.addEventListener("click", () => go(n));
+    return b;
+  }));
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!many || calm || document.hidden) return;
+    const node = slides[index];
+    // Photos stay for the set time; videos play to the end (at most 30 seconds).
+    const wait = node.tagName === "VIDEO"
+      ? (Number.isFinite(node.duration) && node.duration > 0 ? Math.min(node.duration, 30) : 30) * 1000 + 400
+      : seconds * 1000;
+    timer = setTimeout(() => go(index + 1), wait);
+  }
+
+  function go(n) {
+    index = (n + slides.length) % slides.length;
+    if (slides[index].dataset.src) loadAll();
+    slides.forEach((node, i) => {
+      const on = i === index;
+      node.classList.toggle("on", on);
+      if (node.tagName === "VIDEO") {
+        if (on && !calm) { node.currentTime = 0; node.play().catch(() => {}); }
+        else node.pause();
+      }
+    });
+    $$("button", dots).forEach((b, i) => b.setAttribute("aria-current", i === index));
+    schedule();
+  }
+
+  $(".sl-prev", hero).addEventListener("click", () => go(index - 1));
+  $(".sl-next", hero).addEventListener("click", () => go(index + 1));
+
+  // Swipe left or right on the home picture to change it.
+  let startX = null, startY = null;
+  hero.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    if (startX == null || !many) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    const node = slides[index];
+    if (document.hidden) { clearTimeout(timer); if (node.tagName === "VIDEO") node.pause(); }
+    else { if (node.tagName === "VIDEO" && !calm) node.play().catch(() => {}); schedule(); }
+  });
+
+  go(0);
+}
+
+/* ---------- custom order ---------- */
+// Which leathers suit which products. "all" fits every product.
+const LEATHER_GROUPS = { bags: "For wallets, belts & bags", jackets: "For jackets", all: "For any product" };
+const groupOf = (value) => (LEATHER_GROUPS[clean(value).toLowerCase()] ? clean(value).toLowerCase() : "all");
+const fits = (item, group) => !group || group === "all" || item.for === "all" || item.for === group;
+
+function setupCustom(data) {
+  const section = $("#custom");
+  const on = data && data.enabled !== false && String(data.enabled).toLowerCase() !== "false";
+  section.hidden = !on;
+  $('nav [data-nav="custom"]').hidden = !on;
+  if (!on) return;
+
+  const text = (key, fallback) => clean(data[key]) || fallback;
+  $('[data-custom="title"]').textContent = text("title", "Custom Order");
+  $('[data-custom="intro"]').textContent = text("intro", "");
+  $('[data-custom="delivery"]').textContent = text("delivery", "2 to 3 weeks, depending on the order");
+
+  const steps = text("instructions", "").split(/\n+/).map(clean).filter(Boolean);
+  $(".c-how", section).hidden = !steps.length;
+  $("#c-steps").replaceChildren(...steps.map((step) => element("li", "", step.replace(/^[-•*\d.)\s]+/, ""))));
+
+  const list = (key) => (Array.isArray(data[key]) ? data[key] : []);
+  // Products can be plain names (older format) or { name, leather_for }.
+  const types = list("types")
+    .map((t) => (typeof t === "string" ? { name: clean(t), group: "all" } : { name: clean(t?.name), group: groupOf(t?.leather_for) }))
+    .filter((t) => t.name);
+  const kinds = list("kinds").filter((k) => clean(k?.name)).map((k) => ({ name: clean(k.name), description: clean(k.description), for: groupOf(k.for) }));
+  const leathers = list("leathers").filter((l) => clean(l?.name)).map((l) => ({ name: clean(l.name), image: clean(l.image), description: clean(l.description), for: groupOf(l.for) }));
+  const colours = list("colours").filter((c) => clean(c?.name));
+  const choice = { type: "", kind: "", leather: "", colour: "" };
+  const currentGroup = () => types.find((t) => t.name === choice.type)?.group || "";
+
+  const option = (group, value, className) => {
+    const label = element("label", className);
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "c-" + group;
+    input.value = value;
+    input.checked = choice[group] === value;
+    input.addEventListener("change", () => {
+      choice[group] = value;
+      if (group === "type") { showKinds(); showLeathers(); }
+      update();
+    });
+    label.append(input);
+    return label;
+  };
+
+  $("#c-types-set").hidden = !types.length;
+  $("#c-types").replaceChildren(...types.map((t) => {
+    const label = option("type", t.name, "c-chip");
+    label.append(element("span", "", t.name));
+    return label;
+  }));
+
+  function showKinds() {
+    const shown = kinds.filter((k) => fits(k, currentGroup()));
+    if (!shown.some((k) => k.name === choice.kind)) choice.kind = "";
+    $("#c-kinds-set").hidden = !shown.length;
+    $("#c-kinds").replaceChildren(...shown.map((k) => {
+      const label = option("kind", k.name, "c-kind");
+      label.append(element("span", "c-name", k.name));
+      if (k.description) label.append(element("span", "c-desc", k.description));
+      return label;
+    }));
+  }
+
+  const leatherCard = (l) => {
+    const label = option("leather", l.name, "c-leather");
+    const pic = element("span", "c-pic");
+    if (l.image) {
+      const img = document.createElement("img");
+      img.src = src(l.image);
+      img.alt = `${l.name} leather sample`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      pic.append(img);
+    } else pic.append(element("span", "c-soon", "Photo coming soon"));
+    label.append(pic, element("span", "c-name", l.name));
+    if (l.description) label.append(element("span", "c-desc", l.description));
+    return label;
+  };
+
+  function showLeathers() {
+    const group = currentGroup();
+    const shown = leathers.filter((l) => fits(l, group));
+    if (!shown.some((l) => l.name === choice.leather)) choice.leather = "";
+    $("#c-leathers-set").hidden = !leathers.length;
+    const box = $("#c-leathers");
+    const hint = $("#c-leathers-hint");
+    if (group && group !== "all") {
+      // A product is chosen: show only the leathers made for it.
+      hint.textContent = `Showing leathers ${LEATHER_GROUPS[group].toLowerCase()}.`;
+      const grid = element("div", "c-leathers");
+      grid.append(...shown.map(leatherCard));
+      if (!shown.length) grid.append(element("p", "c-hint", "Tell us in the notes which leather you would like."));
+      box.replaceChildren(grid);
+    } else {
+      // No product chosen yet: show every leather, sorted under headings.
+      hint.textContent = types.length ? "Choose a product above to see only the leathers made for it." : "";
+      const order = ["bags", "jackets", "all"].filter((g) => shown.some((l) => l.for === g));
+      box.replaceChildren(...order.map((g) => {
+        const part = element("div", "c-group");
+        if (order.length > 1) part.append(element("h3", "c-group-title", LEATHER_GROUPS[g]));
+        const grid = element("div", "c-leathers");
+        grid.append(...shown.filter((l) => l.for === g).map(leatherCard));
+        part.append(grid);
+        return part;
+      }));
+    }
+  }
+
+  $("#c-colours-set").hidden = !colours.length;
+  $("#c-colours").replaceChildren(...colours.map((c) => {
+    const name = clean(c.name);
+    const label = option("colour", name, "c-colour");
+    const dot = element("span", "c-dot");
+    if (clean(c.image)) dot.style.backgroundImage = `url("${src(clean(c.image))}")`;
+    else if (/^#?[0-9a-f]{3,8}$/i.test(clean(c.hex))) dot.style.backgroundColor = clean(c.hex).replace(/^#?/, "#");
+    label.append(dot, element("span", "c-name", name));
+    return label;
+  }));
+
+  showKinds();
+  showLeathers();
+  // Number the steps that are showing: 1, 2, 3…
+  const numberSteps = () => $$("#c-form fieldset:not([hidden]) legend b").forEach((b, i) => { b.textContent = i + 1; });
+
+  const notebox = $("#c-notebox");
+  const order = $("#c-order");
+  const number = waNumber();
+  order.hidden = !number;
+  $("#c-note").textContent = number ? "" : "WhatsApp number is not set yet.";
+
+  const missing = () => [
+    types.length && !choice.type && "a product",
+    !$("#c-kinds-set").hidden && !choice.kind && "a leather type",
+    !$("#c-leathers-set").hidden && leathers.some((l) => fits(l, currentGroup())) && !choice.leather && "a leather sample",
+    colours.length && !choice.colour && "a colour",
+  ].filter(Boolean);
+
+  function update() {
+    numberSteps();
+    const picked = [choice.type, choice.kind, choice.leather, choice.colour].filter(Boolean);
+    $("#c-summary").textContent = picked.length ? "Your choice: " + picked.join("  ·  ") : "";
+    if (!missing().length) $("#c-error").textContent = "";
+    const note = clean(notebox.value);
+    const message = [
+      `Hello ${settings.brand || "Zavion"}, I would like a custom order.`,
+      choice.type && `Product: ${choice.type}`,
+      choice.kind && `Leather type: ${choice.kind}`,
+      choice.leather && `Leather sample: ${choice.leather}`,
+      choice.colour && `Colour: ${choice.colour}`,
+      note && `Notes: ${note}`,
+    ].filter(Boolean).join("\n");
+    order.href = `https://wa.me/${number}?text=` + encodeURIComponent(message);
+  }
+
+  notebox.addEventListener("input", update);
+  order.addEventListener("click", (e) => {
+    const need = missing();
+    if (!need.length) return;
+    e.preventDefault();
+    const words = need.length > 1 ? need.slice(0, -1).join(", ") + " and " + need.at(-1) : need[0];
+    $("#c-error").textContent = `Please choose ${words} first.`;
+  });
+  $("#c-form").addEventListener("submit", (e) => e.preventDefault());
+  update();
+}
+
+/* ---------- customer reviews ---------- */
+// Customers send a review on WhatsApp. Only reviews you add in Pages CMS (and don't tick "Hide") appear here.
+function setupReviews(data) {
+  const section = $("#reviews");
+  const on = !!data && data.enabled !== false && String(data.enabled).toLowerCase() !== "false";
+  section.hidden = !on;
+  $('nav [data-nav="reviews"]').hidden = !on;
+  if (!on) return;
+
+  const isOff = (v) => v === true || String(v).toLowerCase() === "true";
+  const items = (Array.isArray(data.items) ? data.items : []).filter((r) => !isOff(r?.hidden) && (clean(r?.text) || clean(r?.photo)));
+  $('[data-reviews="title"]').textContent = clean(data.title) || "What Our Customers Say";
+  $('[data-reviews="intro"]').textContent = clean(data.intro);
+  $("#r-empty").hidden = !!items.length;
+  $(".r-wrap", section).hidden = !items.length;
+
+  const track = $("#r-track");
+  track.replaceChildren(...items.map((r) => {
+    const card = element("figure", "r-card");
+    const stars = Math.round(Math.min(Math.max(Number(r.rating) || 0, 0), 5));
+    if (stars) {
+      const row = element("span", "r-stars", "★".repeat(stars) + "☆".repeat(5 - stars));
+      row.setAttribute("aria-label", `${stars} out of 5 stars`);
+      card.append(row);
+    }
+    if (clean(r.photo)) {
+      const img = document.createElement("img");
+      img.src = src(clean(r.photo));
+      img.alt = clean(r.name) ? `Photo from ${clean(r.name)}` : "Customer photo";
+      img.loading = "lazy";
+      img.decoding = "async";
+      card.append(img);
+    }
+    if (clean(r.text)) card.append(element("blockquote", "r-text", clean(r.text)));
+    const who = element("figcaption", "r-who");
+    if (clean(r.name)) who.append(element("span", "r-name", clean(r.name)));
+    const meta = [clean(r.location), clean(r.product)].filter(Boolean).join(" · ");
+    if (meta) who.append(element("span", "r-meta", meta));
+    if (who.childNodes.length) card.append(who);
+    return card;
+  }));
+
+  const prev = $(".r-prev", section), next = $(".r-next", section);
+  const step = () => (track.firstElementChild?.offsetWidth || 300) + 24;
+  const refresh = () => {
+    const more = track.scrollWidth > track.clientWidth + 4;
+    prev.hidden = next.hidden = !more;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  };
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", refresh, { passive: true });
+  addEventListener("resize", refresh);
+  requestAnimationFrame(refresh);
+
+  /* write-a-review form */
+  const number = waNumber();
+  const form = $("#r-form");
+  const open = $("#r-open");
+  $(".r-write", section).hidden = !number;
+  open.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    open.setAttribute("aria-expanded", !form.hidden);
+    open.textContent = form.hidden ? "Write a review" : "Close";
+    if (!form.hidden) $("#r-name").focus();
+  });
+  $("#r-products").replaceChildren(...products.map((p) => { const o = document.createElement("option"); o.value = p.name; return o; }));
+
+  let rating = 0;
+  const starRow = $(".r-starrow", form);
+  const starButtons = [1, 2, 3, 4, 5].map((n) => {
+    const b = element("button", "r-star", "★");
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", `${n} star${n > 1 ? "s" : ""}`);
+    b.addEventListener("click", () => { rating = n; paint(); update(); });
+    return b;
+  });
+  starRow.replaceChildren(...starButtons);
+  const paint = () => starButtons.forEach((b, i) => { b.classList.toggle("on", i < rating); b.setAttribute("aria-checked", i + 1 === rating); });
+
+  const field = (id) => clean($(id).value);
+  const send = $("#r-send");
+  function update() {
+    if (rating && field("#r-name") && field("#r-text")) $("#r-error").textContent = "";
+    const message = [
+      `Hello ${settings.brand || "Zavion"}, here is my review:`,
+      rating && `Rating: ${"★".repeat(rating)}${"☆".repeat(5 - rating)} (${rating}/5)`,
+      field("#r-name") && `Name: ${field("#r-name")}`,
+      field("#r-city") && `City: ${field("#r-city")}`,
+      field("#r-product") && `Product: ${field("#r-product")}`,
+      field("#r-text") && `Review: ${field("#r-text")}`,
+    ].filter(Boolean).join("\n");
+    send.href = `https://wa.me/${number}?text=` + encodeURIComponent(message);
+  }
+  for (const id of ["#r-name", "#r-city", "#r-product", "#r-text"]) $(id).addEventListener("input", update);
+  send.addEventListener("click", (e) => {
+    const need = [!rating && "a star rating", !field("#r-name") && "your name", !field("#r-text") && "your review"].filter(Boolean);
+    if (!need.length) return;
+    e.preventDefault();
+    $("#r-error").textContent = `Please add ${need.length > 1 ? need.slice(0, -1).join(", ") + " and " + need.at(-1) : need[0]}.`;
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  update();
+}
+
 /* ---------- boot ---------- */
 $("#year").textContent = new Date().getFullYear();
 
-Promise.all([load("content/settings.json"), load("content/products.json")])
-  .then(([shop, data]) => {
+Promise.all([
+  load("content/settings.json"),
+  load("content/products.json"),
+  load("content/custom.json").catch(() => null),      // optional: custom order section
+  load("content/home-slides.json").catch(() => null), // optional: home page background slides
+  load("content/reviews.json").catch(() => null),     // optional: customer reviews
+])
+  .then(([shop, data, customData, slideData, reviewData]) => {
     settings = shop;
     products = (data.items || [])
       .filter((p) => clean(p.name) && !isHidden(p))
@@ -399,11 +810,11 @@ Promise.all([load("content/settings.json"), load("content/products.json")])
       icon.href = src(settings.logo);
       document.head.append(icon);
     }
-    if (settings.hero) {
-      $(".hero").style.backgroundImage =
-        `linear-gradient(rgb(20 14 10 / .55), rgb(20 14 10 / .7)), url("${encodeURI(settings.hero)}")`;
-    }
+    // New features run on their own, so a problem in one can never stop the products from showing.
+    try { setupSlides(slideData); } catch (error) { console.error(error); }
     setContact();
+    try { setupCustom(customData); } catch (error) { console.error(error); }
+    try { setupReviews(reviewData); } catch (error) { console.error(error); }
     showFilters();
     showProducts();
     $("#status").textContent = products.length ? "" : "No products yet.";

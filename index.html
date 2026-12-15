@@ -34,7 +34,8 @@
 
   <header>
     <a class="logo" href="#top" data-text="brand">Zavion</a>
-    <nav><a href="#shop">Collection</a><a href="#about">Our story</a></nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav id="site-nav"><a href="#shop">Collection</a><a href="#custom" data-nav="custom" hidden>Custom order</a><a href="#about">Our story</a><a href="#reviews" data-nav="reviews" hidden>Reviews</a></nav>
   </header>
 
   <main id="top">
@@ -44,6 +45,12 @@
         <h1 data-text="headline"></h1>
         <p data-text="intro"></p>
         <a class="button" href="#shop">Explore the collection</a>
+        <div class="slides" aria-hidden="true"></div>
+        <div class="slide-ctrl" hidden>
+          <button class="sl-prev" type="button" aria-label="Previous background">‹</button>
+          <div class="dots" role="group" aria-label="Background slides"></div>
+          <button class="sl-next" type="button" aria-label="Next background">›</button>
+        </div>
       </section>
 
       <section id="shop">
@@ -61,9 +68,84 @@
         <nav id="pager" aria-label="Pages" hidden></nav>
       </section>
 
+      <section id="custom" hidden>
+        <h2 data-custom="title"></h2>
+        <p class="c-intro" data-custom="intro"></p>
+        <p class="c-time"><span>Delivery time</span><strong data-custom="delivery"></strong></p>
+
+        <div class="c-how">
+          <h3>How it works</h3>
+          <ol id="c-steps"></ol>
+        </div>
+
+        <form id="c-form" novalidate>
+          <fieldset id="c-types-set">
+            <legend><b></b> Choose a product</legend>
+            <div class="c-chips" id="c-types"></div>
+          </fieldset>
+          <fieldset id="c-kinds-set">
+            <legend><b></b> Choose the leather type</legend>
+            <div class="c-kinds" id="c-kinds"></div>
+          </fieldset>
+          <fieldset id="c-leathers-set">
+            <legend><b></b> Choose a leather sample</legend>
+            <p class="c-hint" id="c-leathers-hint"></p>
+            <div id="c-leathers"></div>
+          </fieldset>
+          <fieldset id="c-colours-set">
+            <legend><b></b> Choose a colour</legend>
+            <div class="c-colours" id="c-colours"></div>
+          </fieldset>
+          <fieldset>
+            <legend><b></b> Tell us the details</legend>
+            <label class="note-field c-notes">
+              <span>Notes and instructions</span>
+              <textarea id="c-notebox" maxlength="1000" rows="5" placeholder="Size or measurements, number of card slots, initials to engrave, stitching colour, delivery address, when you need it…"></textarea>
+            </label>
+          </fieldset>
+          <div class="c-submit">
+            <p class="c-summary" id="c-summary"></p>
+            <p class="c-error" id="c-error" role="alert"></p>
+            <a class="button pv-order" id="c-order" target="_blank" rel="noopener">Send custom order on WhatsApp</a>
+            <p class="pv-note" id="c-note"></p>
+          </div>
+        </form>
+      </section>
+
       <section id="about">
         <h2>Our Story</h2>
         <p data-text="about"></p>
+      </section>
+
+      <section id="reviews" hidden>
+        <h2 data-reviews="title"></h2>
+        <p class="r-intro" data-reviews="intro"></p>
+        <div class="r-wrap">
+          <button class="nav prev r-prev" type="button" aria-label="Previous reviews" hidden>‹</button>
+          <div class="r-track" id="r-track"></div>
+          <button class="nav next r-next" type="button" aria-label="More reviews" hidden>›</button>
+        </div>
+        <p class="r-empty" id="r-empty" hidden>No reviews yet. Bought from us? Be the first to share your experience.</p>
+
+        <div class="r-write">
+          <button class="button" id="r-open" type="button" aria-expanded="false" aria-controls="r-form">Write a review</button>
+          <form id="r-form" hidden novalidate>
+            <div class="r-stars-pick" role="radiogroup" aria-label="Your rating">
+              <span class="r-label">Your rating</span>
+              <div class="r-starrow"></div>
+            </div>
+            <div class="r-row">
+              <label class="note-field"><span>Your name</span><input id="r-name" type="text" maxlength="60" autocomplete="name"></label>
+              <label class="note-field"><span>City <small>(optional)</small></span><input id="r-city" type="text" maxlength="40"></label>
+            </div>
+            <label class="note-field"><span>Product you bought <small>(optional)</small></span><input id="r-product" type="text" maxlength="80" list="r-products"></label>
+            <datalist id="r-products"></datalist>
+            <label class="note-field"><span>Your review</span><textarea id="r-text" rows="4" maxlength="800" placeholder="How do you like it? Quality, finish, delivery…"></textarea></label>
+            <p class="r-help">Your review is sent to us on WhatsApp. You can attach a photo there too. We add reviews to the website after reading them.</p>
+            <p class="c-error" id="r-error" role="alert"></p>
+            <a class="button pv-order" id="r-send" target="_blank" rel="noopener">Send review on WhatsApp</a>
+          </form>
+        </div>
       </section>
 
       <section id="contact" hidden>

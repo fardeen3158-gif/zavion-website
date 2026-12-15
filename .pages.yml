@@ -18,7 +18,7 @@ content:
           - { name: price, label: "Price (number only)", type: number, required: true }
           - { name: category, label: "Category (e.g. Wallet, Belt, Bag)", type: string }
           - { name: image, label: "Main photo (shown in the collection)", type: image }
-          - { name: gallery, label: "More photos (optional, add as many as you like)", type: image, options: { multiple: true } }
+          - { name: gallery, label: "More photos (optional, up to 20)", type: image, options: { multiple: { max: 20 } } }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
           - { name: hidden, label: "Deactivate this product (tick to hide it from the website)", type: boolean }
@@ -49,3 +49,104 @@ content:
       - { name: facebook, label: "Facebook page address (e.g. https://facebook.com/yourpage)", type: string }
       - { name: instagram, label: "Instagram address or @handle", type: string }
       - { name: whatsapp, label: "WhatsApp number with country code, digits only", type: string }
+
+  - name: home-slides
+    label: Home page slides
+    type: file
+    path: content/home-slides.json
+    format: json
+    fields:
+      - name: slides
+        label: "Background photos or short videos (mp4). They change one after another. If this is empty, the home page photo from Shop settings is used."
+        type: file
+        options:
+          multiple: { max: 20 }
+          extensions: [jpg, jpeg, png, webp, mp4, webm]
+      - { name: seconds, label: "Seconds each photo stays before the next one (e.g. 4)", type: number }
+
+  - name: custom
+    label: Custom order
+    type: file
+    path: content/custom.json
+    format: json
+    fields:
+      - { name: enabled, label: "Show the custom order section on the website", type: boolean }
+      - { name: title, label: Section title, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: delivery, label: "Delivery time (e.g. 2 to 3 weeks, depending on the order)", type: string }
+      - { name: instructions, label: "How it works (one step per line)", type: text }
+      - name: types
+        label: "Products people can order custom"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Product name, type: string, required: true }
+          - name: leather_for
+            label: "Which leather samples to show for this product"
+            type: select
+            options:
+              values:
+                - { value: bags, label: "Wallets, belts & bags" }
+                - { value: jackets, label: "Jackets" }
+                - { value: all, label: "Any product" }
+      - name: kinds
+        label: "Leather types (cow, goat, lamb…)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Leather type (e.g. Cow Leather)", type: string, required: true }
+          - { name: description, label: Short description, type: text }
+          - name: for
+            label: "Show for which products"
+            type: select
+            options:
+              values:
+                - { value: bags, label: "Wallets, belts & bags" }
+                - { value: jackets, label: "Jackets" }
+                - { value: all, label: "Any product" }
+      - name: leathers
+        label: "Leather samples (add as many as you like)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Leather name, type: string, required: true }
+          - { name: image, label: "Close-up photo of the leather", type: image }
+          - { name: description, label: Short description, type: text }
+          - name: for
+            label: "This leather is for"
+            type: select
+            options:
+              values:
+                - { value: bags, label: "Wallets, belts & bags" }
+                - { value: jackets, label: "Jackets" }
+                - { value: all, label: "Any product" }
+      - name: colours
+        label: Colours
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Colour name, type: string, required: true }
+          - { name: hex, label: "Colour code (e.g. #4a2c1d), used if there is no photo", type: string }
+          - { name: image, label: "Photo of the colour sample (optional)", type: image }
+
+  - name: reviews
+    label: Customer reviews
+    type: file
+    path: content/reviews.json
+    format: json
+    fields:
+      - { name: enabled, label: "Show customer reviews on the website", type: boolean }
+      - { name: title, label: Section title, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - name: items
+        label: "Reviews (copy good ones from WhatsApp here; tick Hide or delete to remove one)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Customer name, type: string }
+          - { name: location, label: "City (optional, e.g. Dhaka)", type: string }
+          - { name: product, label: "Product they bought (optional)", type: string }
+          - { name: rating, label: "Stars (1 to 5)", type: number }
+          - { name: text, label: Review, type: text }
+          - { name: photo, label: "Photo (optional: product photo or a screenshot of their message)", type: image }
+          - { name: hidden, label: "Hide this review from the website", type: boolean }
