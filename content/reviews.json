@@ -2,5 +2,14 @@
   "enabled": true,
   "title": "What Our Customers Say",
   "intro": "Real words from people who carry Zavion every day.",
-  "items": []
+  "items": [
+    {
+      "name": "Qurashia Nitul",
+      "location": "Dhaka",
+      "product": "Shoulder bag",
+      "rating": 5,
+      "text": "The quality was top notch. I’m truly satisfied with the immense uses of their product in daily basis yet the quality remains intact.",
+      "hidden": true
+    }
+  ]
 }
