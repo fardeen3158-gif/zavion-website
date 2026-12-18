@@ -157,6 +157,19 @@
       "description": "PREMIUM CUSTOM LAMB LEATHER JACKET\n\nCrafted from 100% genuine lamb leather, designed to reflect your individuality. Customize every detail — size, colour, fit and design — exactly the way you envision it.\n\nYour style. Your vision. Exclusively ZAVION. 🖤",
       "soldout": false,
       "hidden": false
+    },
+    {
+      "name": "The ZAVION \"Voyager\" Premium Leather Duffle Bag",
+      "price": 6299,
+      "category": "Travel Bag",
+      "image": "/media/Gemini_Generated_Image_3ead695dfd052932 (1).jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_4325aa3d5bcdd771.jpeg",
+        "/media/Gemini_Generated_Image_bf8f5a90ee5530df.jpeg"
+      ],
+      "description": "Crafted with a premium leather finish, this elegant duffle bag combines timeless style with everyday functionality. Perfect for travel, business trips, and weekend getaways.\n\nCarry Confidence. Travel in Luxury. Choose Zavion.",
+      "soldout": false,
+      "hidden": false
     }
   ]
 }
