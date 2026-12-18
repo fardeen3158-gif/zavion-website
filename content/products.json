@@ -143,6 +143,20 @@
       "hidden": false,
       "discount": 5,
       "discount_type": "percent"
+    },
+    {
+      "name": "Premium Leather Jacket ",
+      "price": 10000,
+      "category": "Jacket ",
+      "image": "/media/WhatsApp Image 2026-12-18 at 12.59.36.jpeg",
+      "gallery": [
+        "/media/WhatsApp Image 2026-12-18 at 12.43.31.jpeg",
+        "/media/WhatsApp Image 2026-12-18 at 12.43.33.jpeg",
+        "/media/IMG_4080.jpeg"
+      ],
+      "description": "PREMIUM CUSTOM LAMB LEATHER JACKET\n\nCrafted from 100% genuine lamb leather, designed to reflect your individuality. Customize every detail — size, colour, fit and design — exactly the way you envision it.\n\nYour style. Your vision. Exclusively ZAVION. 🖤",
+      "soldout": false,
+      "hidden": false
     }
   ]
 }
