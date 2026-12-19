@@ -21,7 +21,7 @@ content:
           - { name: gallery, label: "More photos (optional, up to 20)", type: image, options: { multiple: { max: 20 } } }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
-          - { name: featured, label: "Show on home page (Featured Pieces)", type: boolean }
+          - { name: featured, label: "Show on home page (Our Signature Products)", type: boolean }
           - { name: hidden, label: "Deactivate this product (tick to hide it from the website)", type: boolean }
           - { name: discount, label: "Discount (optional, number only, e.g. 20)", type: number }
           - name: discount_type
