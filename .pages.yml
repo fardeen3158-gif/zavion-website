@@ -21,6 +21,7 @@ content:
           - { name: gallery, label: "More photos (optional, up to 20)", type: image, options: { multiple: { max: 20 } } }
           - { name: description, label: Description, type: text }
           - { name: soldout, label: Sold out, type: boolean }
+          - { name: featured, label: "Show on home page (Our Signature Products)", type: boolean }
           - { name: hidden, label: "Deactivate this product (tick to hide it from the website)", type: boolean }
           - { name: discount, label: "Discount (optional, number only, e.g. 20)", type: number }
           - name: discount_type
@@ -74,6 +75,7 @@ content:
       - { name: title, label: Section title, type: string }
       - { name: intro, label: Intro text, type: text }
       - { name: delivery, label: "Delivery time (e.g. 2 to 3 weeks, depending on the order)", type: string }
+      - { name: banner, label: "Photo for the 'Design your own' banner on the home page (optional, landscape)", type: image }
       - { name: instructions, label: "How it works (one step per line)", type: text }
       - name: types
         label: "Products people can order custom"
