@@ -1,15 +1,55 @@
 <!DOCTYPE html>
+<!-- Zavion Website 2.0.1 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zavion — Leather Goods</title>
-  <meta name="description" content="Zavion genuine leather goods. Browse products and order on WhatsApp.">
+  <title>Zavion | Genuine Leather Wallets, Belts &amp; Bags in Bangladesh</title>
+  <meta name="description" content="Zavion makes genuine leather wallets, belts, ladies bags, backpacks and travel bags in Bangladesh, plus custom leather orders. Order easily on WhatsApp.">
   <meta name="theme-color" content="#1c140f">
+  <meta name="version" content="Zavion Website 2.0.1">
+  <link rel="canonical" href="https://www.zavionbd.com/">
+
+  <!-- Link previews on WhatsApp, Facebook, Messenger and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zavion">
+  <meta property="og:title" content="Zavion | Genuine Leather Goods, Bangladesh">
+  <meta property="og:description" content="Leather wallets, belts and bags, plus custom orders. Order on WhatsApp.">
+  <meta property="og:url" content="https://www.zavionbd.com/">
+  <meta property="og:image" content="https://www.zavionbd.com/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zavion logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/logo.jpeg">
+  <link rel="apple-touch-icon" href="/media/logo.jpeg">
+
+  <!-- Tells Google this is the Zavion shop -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Zavion",
+  "alternateName": "Zavion BD",
+  "url": "https://www.zavionbd.com/",
+  "logo": "https://www.zavionbd.com/media/logo.jpeg",
+  "image": "https://www.zavionbd.com/media/share.jpg",
+  "description": "Zavion makes genuine leather wallets, belts, ladies bags, backpacks and travel bags in Bangladesh, plus custom leather orders. Order easily on WhatsApp.",
+  "telephone": "+8801973161130",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "BD"
+  },
+  "areaServed": "BD",
+  "sameAs": [
+    "https://www.instagram.com/zavionbd"
+  ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -33,18 +73,19 @@
   </div>
 
   <header>
-    <a class="logo" href="#top" data-text="brand">Zavion</a>
+    <a class="logo" href="/" data-text="brand">Zavion</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
-    <nav id="site-nav"><a href="#shop">Collection</a><a href="#custom" data-nav="custom" hidden>Custom order</a><a href="#about">Our story</a><a href="#reviews" data-nav="reviews" hidden>Reviews</a></nav>
+    <nav id="site-nav"><a href="/" data-nav="home">Home</a><a href="/collection" data-nav="shop">Collection</a><a href="/custom-order" data-nav="custom" hidden>Custom order</a><a href="/reviews" data-nav="reviews" hidden>Reviews</a></nav>
   </header>
 
   <main id="top">
-    <div id="home">
+    <!-- ===== HOME page ( / ) ===== -->
+    <div class="page" id="home" data-page="home">
       <section class="hero">
         <span class="eyebrow" data-text="brand">Zavion</span>
         <h1 data-text="headline"></h1>
         <p data-text="intro"></p>
-        <a class="button" href="#shop">Explore the collection</a>
+        <a class="button" href="/collection">Explore the collection</a>
         <div class="slides" aria-hidden="true"></div>
         <div class="slide-ctrl" hidden>
           <button class="sl-prev" type="button" aria-label="Previous background">‹</button>
@@ -53,8 +94,44 @@
         </div>
       </section>
 
+      <section id="featured" hidden>
+        <span class="eyebrow">The Collection</span>
+        <h2>Featured Pieces</h2>
+        <div class="grid" id="featured-grid"></div>
+        <div class="more"><a class="button" href="/collection">View all products</a></div>
+      </section>
+
+      <section id="make" hidden>
+        <div class="make-pic"><img id="make-img" alt="" loading="lazy" decoding="async"></div>
+        <div class="make-text">
+          <span class="eyebrow">Made for you</span>
+          <h2>Design Your Own</h2>
+          <p>Choose the product, the leather, the colour and the little details. We make it by hand, just for you.</p>
+          <p class="make-time">Ready in <strong id="make-time">2 to 3 weeks</strong></p>
+          <a class="button" href="/custom-order">Start your custom order</a>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>Our Story</h2>
+        <p data-text="about"></p>
+      </section>
+
+      <section id="contact" hidden>
+        <h2>Talk to us</h2>
+        <p>Questions about a product or an order? Message us on WhatsApp.</p>
+        <a class="button" data-contact="whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </section>
+    </div>
+
+    <!-- ===== COLLECTION page ( /collection ) ===== -->
+    <div class="page" data-page="shop" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Zavion</span>
+        <h1>The Collection</h1>
+        <p>Genuine leather, made to be carried every day.</p>
+      </div>
       <section id="shop">
-        <h2>The Collection</h2>
         <div id="tools">
           <div id="filters"></div>
           <label id="searchbox">
@@ -67,10 +144,16 @@
         <div id="grid"></div>
         <nav id="pager" aria-label="Pages" hidden></nav>
       </section>
+    </div>
 
+    <!-- ===== CUSTOM ORDER page ( /custom-order ) ===== -->
+    <div class="page" data-page="custom" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Made for you</span>
+        <h1 data-custom="title">Custom Order</h1>
+        <p data-custom="intro"></p>
+      </div>
       <section id="custom" hidden>
-        <h2 data-custom="title"></h2>
-        <p class="c-intro" data-custom="intro"></p>
         <p class="c-time"><span>Delivery time</span><strong data-custom="delivery"></strong></p>
 
         <div class="c-how">
@@ -111,20 +194,17 @@
           </div>
         </form>
       </section>
+    </div>
 
-      <section id="about">
-        <h2>Our Story</h2>
-        <p data-text="about"></p>
-      </section>
-
+    <!-- ===== REVIEWS page ( /reviews ) ===== -->
+    <div class="page" data-page="reviews" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Reviews</span>
+        <h1 data-reviews="title">What Our Customers Say</h1>
+        <p data-reviews="intro"></p>
+      </div>
       <section id="reviews" hidden>
-        <h2 data-reviews="title"></h2>
-        <p class="r-intro" data-reviews="intro"></p>
-        <div class="r-wrap">
-          <button class="nav prev r-prev" type="button" aria-label="Previous reviews" hidden>‹</button>
-          <div class="r-track" id="r-track"></div>
-          <button class="nav next r-next" type="button" aria-label="More reviews" hidden>›</button>
-        </div>
+        <div class="r-track" id="r-track"></div>
         <p class="r-empty" id="r-empty" hidden>No reviews yet. Bought from us? Be the first to share your experience.</p>
 
         <div class="r-write">
@@ -156,17 +236,12 @@
           </div>
         </div>
       </section>
-
-      <section id="contact" hidden>
-        <h2>Talk to us</h2>
-        <p>Questions about a product or an order? Message us on WhatsApp.</p>
-        <a class="button" data-contact="whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      </section>
     </div>
 
-    <article id="product-view" hidden>
+    <!-- ===== PRODUCT page ( /product/<name> ) ===== -->
+    <article id="product-view" class="page" data-page="product" hidden>
       <div class="crumbs">
-        <button class="back" type="button"><span aria-hidden="true">←</span> Back to collection</button>
+        <button class="back" type="button"><span aria-hidden="true">←</span> Back</button>
         <span class="trail"></span>
       </div>
       <div class="pv">
@@ -201,6 +276,7 @@
   </main>
 
   <footer>
+    <nav class="footer-nav" aria-label="Pages"><a href="/">Home</a><a href="/collection">Collection</a><a href="/custom-order" data-nav="custom" hidden>Custom Order</a><a href="/reviews" data-nav="reviews" hidden>Reviews</a><a href="/#about">Our Story</a></nav>
     <div class="footer-links">
       <a data-contact="phone" hidden><svg><use href="#i-phone"/></svg><span></span></a>
       <a data-contact="whatsapp" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -210,6 +286,6 @@
     © <span id="year"></span> <span data-text="brand">Zavion</span>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

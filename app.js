@@ -1,4 +1,6 @@
+// Zavion Website 2.0.1
 // Product and shop data come from content/*.json, which Pages CMS edits.
+const HOME_TITLE = document.title; // the title written in index.html, used for search results
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const PAGE_SIZE = 12; // products shown per page; keeps the site fast even with hundreds of products
@@ -7,10 +9,8 @@ let settings = {};
 let products = [];
 const bySlug = new Map();
 const state = { category: "", q: "", page: 1 };
-let view = null;      // "home" | "product"
-let homeScroll = 0;   // where the visitor was on the collection before opening a product
-let depth = 0;        // product pages opened since the collection (for the Back button)
-let wantTarget = "";  // section to jump to when leaving a product page (Back button or a menu link)
+let view = null;      // "home" | "shop" | "custom" | "reviews" | "product"
+let depth = 0;        // product pages opened in a row (for the Back button)
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
@@ -50,7 +50,7 @@ function priceNode(p, className = "price") {
   if (p.sale) node.append(element("del", "was", price(p.price)));
   return node;
 }
-const productUrl = (p) => `${location.origin}${location.pathname}#product-${p.slug}`;
+const productUrl = (p) => `${location.origin}/product/${encodeURIComponent(p.slug)}`;
 
 const element = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -91,7 +91,7 @@ function setContact() {
 /* ---------- collection: cards, filters, search, pages ---------- */
 function productCard(p, index) {
   const card = element("a", "card");
-  card.href = `#product-${p.slug}`;
+  card.href = `/product/${encodeURIComponent(p.slug)}`;
   card.style.setProperty("--i", index);
   const image = document.createElement("img");
   if (p.image) image.src = src(p.image);
@@ -317,11 +317,11 @@ function showProduct(p) {
 $("#product-view .back").addEventListener("click", () => {
   const steps = history.state?.depth || 0;
   if (steps > 0) history.go(-steps);
-  else { wantTarget = "#shop"; location.hash = "#shop"; }
+  else navigate("/collection"); // opened straight from a shared link
 });
 
 $("#product-view .share").addEventListener("click", async () => {
-  const p = bySlug.get(history.state?.slug || decodeURIComponent(location.hash.replace("#product-", "")));
+  const p = bySlug.get(pathInfo().slug);
   if (!p) return;
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: p.name, url: productUrl(p) });
@@ -344,49 +344,120 @@ $("#product-view .share").addEventListener("click", async () => {
   addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 }
 
-// A menu link (Collection, Custom order, Our story) clicked on a product page opens that section.
-document.addEventListener("click", (e) => {
-  const link = e.target.closest?.('a[href^="#"]');
-  if (link && view === "product" && !link.getAttribute("href").startsWith("#product-")) wantTarget = link.getAttribute("href");
-});
+/* ---------- pages and addresses ----------
+   Home "/", Collection "/collection", Custom order "/custom-order", Reviews "/reviews", Product "/product/<name>".
+   Pages change in the same window without reloading; the browser Back button works as usual. */
+const SITE = "https://www.zavionbd.com";
+const PAGES = { "/": "home", "/collection": "shop", "/custom-order": "custom", "/reviews": "reviews" };
+const PAGE_PATHS = { home: "/", shop: "/collection", custom: "/custom-order", reviews: "/reviews" };
+const PAGE_TITLES = { shop: "The Collection", custom: "Custom Order", reviews: "Customer Reviews" };
 
-/* ---------- routing: #product-<slug> shows a product page, anything else shows the home page ---------- */
-function route() {
-  const match = location.hash.match(/^#product-([^/?]+)/);
+function pathInfo() {
+  const path = location.pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
+  const match = path.match(/^\/product\/([^/]+)$/);
+  if (match) return { page: "product", slug: decodeURIComponent(match[1]) };
+  return { page: PAGES[path] || "missing" };
+}
+
+// Old links used "#..." addresses (e.g. "#product-wallet", "#shop"). Turn them into the new addresses.
+function upgradeOldLink() {
+  const hash = location.hash;
+  const product = hash.match(/^#product-([^/?]+)/);
+  if (product) return history.replaceState(null, "", "/product/" + product[1]);
+  const old = { "#shop": "/collection", "#custom": "/custom-order", "#reviews": "/reviews" }[hash];
+  if (old && (location.pathname === "/" || location.pathname.endsWith("/index.html"))) history.replaceState(null, "", old);
+  if (/^\/shop\/?$/.test(location.pathname)) history.replaceState(null, "", "/collection" + location.hash); // "/shop" also works
+}
+
+function pageAllowed(page) {
+  if (page === "custom") return !$("#custom").hidden;
+  if (page === "reviews") return !$("#reviews").hidden;
+  return page !== "missing";
+}
+
+function navigate(url) {
+  // Remember where the visitor was on this page, so Back returns to the same spot.
+  history.replaceState({ ...(history.state || {}), scroll: scrollY }, "");
+  history.pushState({ scroll: 0, fresh: true }, "", url);
+  render();
+}
+
+function render() {
+  const info = pathInfo();
+  let page = info.page;
+  if (page !== "product" && !pageAllowed(page)) {
+    history.replaceState(history.state, "", "/");
+    page = "home";
+  }
   const previous = view;
+  const saved = history.state || {};
 
-  if (match) {
-    if (previous === "home") homeScroll = scrollY;
-    const slug = decodeURIComponent(match[1]);
-    // Remember how many product pages deep this history entry is, so Back returns to the collection.
-    const saved = history.state;
-    if (saved?.slug === slug && saved.depth != null) depth = saved.depth;
-    else {
-      depth = previous === "home" ? 1 : previous === "product" ? depth + 1 : 0;
-      history.replaceState({ slug, depth }, "", location.href);
-    }
-    view = "product";
-    $("#home").hidden = true;
-    $("#product-view").hidden = false;
-    showProduct(bySlug.get(slug));
-    scrollTo({ top: 0, behavior: "instant" });
-    return;
+  // Product pages opened one after another count up, so "Back" returns to the page before the first one.
+  if (page === "product") {
+    if (saved.depth == null) {
+      depth = previous === "product" ? depth + 1 : previous ? 1 : 0;
+      history.replaceState({ ...saved, depth }, "");
+    } else depth = saved.depth;
   }
 
-  view = "home";
-  $("#product-view").hidden = true;
-  $("#home").hidden = false;
-  document.title = `${settings.brand || "Zavion"} — Leather Goods`;
-  if (previous === "product") {
-    const target = wantTarget && $(wantTarget);
-    if (target) target.scrollIntoView({ behavior: "instant" });
-    else scrollTo({ top: homeScroll, behavior: "instant" });
-    wantTarget = "";
-  } else if (previous === null) {
-    const target = location.hash.length > 1 ? $(location.hash) : null;
-    if (target) target.scrollIntoView();
+  for (const node of $$(".page")) {
+    const on = node.dataset.page === page;
+    node.hidden = !on;
+    if (on && previous && previous !== page) {
+      node.classList.remove("page-in");
+      void node.offsetWidth; // restart the fade
+      node.classList.add("page-in");
+    }
+  }
+  view = page;
+
+  // Opening the Collection from a button or the menu shows all products from the first page.
+  // (Coming back with the Back button keeps the filter and page the visitor had.)
+  if (page === "shop" && saved.fresh && previous !== "shop" && (state.category || state.q || state.page !== 1)) {
+    state.category = "";
+    state.q = "";
+    state.page = 1;
+    $("#search").value = "";
+    showProducts();
+  }
+
+  if (page === "product") showProduct(bySlug.get(info.slug));
+  else document.title = page === "home" ? HOME_TITLE : `${PAGE_TITLES[page]} — ${settings.brand || "Zavion"}`;
+
+  const path = page === "product" ? `/product/${encodeURIComponent(info.slug)}` : PAGE_PATHS[page];
+  $('link[rel="canonical"]')?.setAttribute("href", SITE + path);
+  for (const link of $$("#site-nav a")) {
+    if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+
+  // Scroll: back/forward returns to the saved spot; a new page starts at the top (or at its #section).
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (saved.fresh || previous === null) {
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+    else scrollTo({ top: 0, behavior: "instant" });
+    if (saved.fresh) history.replaceState({ ...(history.state || {}), fresh: false }, "");
+  } else {
+    requestAnimationFrame(() => scrollTo({ top: saved.scroll || 0, behavior: "instant" }));
   }
 }
+
+// Links inside the site change the page in the same window instead of reloading.
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target.closest?.("a[href]");
+  if (!link || link.target || link.hasAttribute("download")) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+  if (/^\/(media|content|api)\//.test(url.pathname) || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
+  e.preventDefault();
+  if (url.pathname === location.pathname && url.hash) {
+    document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  if (url.pathname + url.hash !== location.pathname + location.hash) navigate(url.pathname + url.hash);
+});
+addEventListener("popstate", render);
 
 /* ---------- home page background slides (photos and short videos) ---------- */
 const isVideo = (path) => /\.(mp4|webm|m4v|mov)$/i.test(path);
@@ -503,13 +574,21 @@ function setupCustom(data) {
   const section = $("#custom");
   const on = data && data.enabled !== false && String(data.enabled).toLowerCase() !== "false";
   section.hidden = !on;
-  $('nav [data-nav="custom"]').hidden = !on;
+  for (const link of $$('[data-nav="custom"]')) link.hidden = !on;
   if (!on) return;
 
   const text = (key, fallback) => clean(data[key]) || fallback;
   $('[data-custom="title"]').textContent = text("title", "Custom Order");
   $('[data-custom="intro"]').textContent = text("intro", "");
   $('[data-custom="delivery"]').textContent = text("delivery", "2 to 3 weeks, depending on the order");
+
+  // "Design your own" banner on the home page
+  const bannerImage = clean(data.banner) || clean((Array.isArray(data.leathers) ? data.leathers : []).find((l) => clean(l?.image))?.image);
+  $("#make").hidden = !bannerImage;
+  if (bannerImage) {
+    $("#make-img").src = src(bannerImage);
+    $("#make-time").textContent = text("delivery", "2 to 3 weeks").replace(/,.*$/, "");
+  }
 
   const steps = text("instructions", "").split(/\n+/).map(clean).filter(Boolean);
   $(".c-how", section).hidden = !steps.length;
@@ -666,11 +745,36 @@ function setupCustom(data) {
 
 /* ---------- customer reviews ---------- */
 // Customers send a review on WhatsApp. Only reviews you add in Pages CMS (and don't tick "Hide") appear here.
+function reviewCard(r) {
+  const card = element("figure", "r-card");
+  const stars = Math.round(Math.min(Math.max(Number(r.rating) || 0, 0), 5));
+  if (stars) {
+    const row = element("span", "r-stars", "★".repeat(stars) + "☆".repeat(5 - stars));
+    row.setAttribute("aria-label", `${stars} out of 5 stars`);
+    card.append(row);
+  }
+  if (clean(r.photo)) {
+    const img = document.createElement("img");
+    img.src = src(clean(r.photo));
+    img.alt = clean(r.name) ? `Photo from ${clean(r.name)}` : "Customer photo";
+    img.loading = "lazy";
+    img.decoding = "async";
+    card.append(img);
+  }
+  if (clean(r.text)) card.append(element("blockquote", "r-text", clean(r.text)));
+  const who = element("figcaption", "r-who");
+  if (clean(r.name)) who.append(element("span", "r-name", clean(r.name)));
+  const meta = [clean(r.location), clean(r.product)].filter(Boolean).join(" · ");
+  if (meta) who.append(element("span", "r-meta", meta));
+  if (who.childNodes.length) card.append(who);
+  return card;
+}
+
 function setupReviews(data) {
   const section = $("#reviews");
   const on = !!data && data.enabled !== false && String(data.enabled).toLowerCase() !== "false";
   section.hidden = !on;
-  $('nav [data-nav="reviews"]').hidden = !on;
+  for (const link of $$('[data-nav="reviews"]')) link.hidden = !on;
   if (!on) return;
 
   const isOff = (v) => v === true || String(v).toLowerCase() === "true";
@@ -678,47 +782,7 @@ function setupReviews(data) {
   $('[data-reviews="title"]').textContent = clean(data.title) || "What Our Customers Say";
   $('[data-reviews="intro"]').textContent = clean(data.intro);
   $("#r-empty").hidden = !!items.length;
-  $(".r-wrap", section).hidden = !items.length;
-
-  const track = $("#r-track");
-  track.replaceChildren(...items.map((r) => {
-    const card = element("figure", "r-card");
-    const stars = Math.round(Math.min(Math.max(Number(r.rating) || 0, 0), 5));
-    if (stars) {
-      const row = element("span", "r-stars", "★".repeat(stars) + "☆".repeat(5 - stars));
-      row.setAttribute("aria-label", `${stars} out of 5 stars`);
-      card.append(row);
-    }
-    if (clean(r.photo)) {
-      const img = document.createElement("img");
-      img.src = src(clean(r.photo));
-      img.alt = clean(r.name) ? `Photo from ${clean(r.name)}` : "Customer photo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      card.append(img);
-    }
-    if (clean(r.text)) card.append(element("blockquote", "r-text", clean(r.text)));
-    const who = element("figcaption", "r-who");
-    if (clean(r.name)) who.append(element("span", "r-name", clean(r.name)));
-    const meta = [clean(r.location), clean(r.product)].filter(Boolean).join(" · ");
-    if (meta) who.append(element("span", "r-meta", meta));
-    if (who.childNodes.length) card.append(who);
-    return card;
-  }));
-
-  const prev = $(".r-prev", section), next = $(".r-next", section);
-  const step = () => (track.firstElementChild?.offsetWidth || 300) + 24;
-  const refresh = () => {
-    const more = track.scrollWidth > track.clientWidth + 4;
-    prev.hidden = next.hidden = !more;
-    prev.disabled = track.scrollLeft < 4;
-    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-  };
-  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
-  track.addEventListener("scroll", refresh, { passive: true });
-  addEventListener("resize", refresh);
-  requestAnimationFrame(refresh);
+  $("#r-track").replaceChildren(...items.map(reviewCard));
 
   /* write-a-review form */
   const number = waNumber();
@@ -844,15 +908,24 @@ function setupReviews(data) {
   update();
 }
 
+/* ---------- featured products on the home page ---------- */
+function showFeatured() {
+  const yes = (v) => v === true || String(v).toLowerCase() === "true";
+  const picked = products.filter((p) => yes(p.featured));
+  const list = (picked.length ? picked : products).slice(0, 8);
+  $("#featured").hidden = !list.length;
+  $("#featured-grid").replaceChildren(...list.map(productCard));
+}
+
 /* ---------- boot ---------- */
 $("#year").textContent = new Date().getFullYear();
 
 Promise.all([
-  load("content/settings.json"),
-  load("content/products.json"),
-  load("content/custom.json").catch(() => null),      // optional: custom order section
-  load("content/home-slides.json").catch(() => null), // optional: home page background slides
-  load("content/reviews.json").catch(() => null),     // optional: customer reviews
+  load("/content/settings.json"),
+  load("/content/products.json"),
+  load("/content/custom.json").catch(() => null),      // optional: custom order section
+  load("/content/home-slides.json").catch(() => null), // optional: home page background slides
+  load("/content/reviews.json").catch(() => null),     // optional: customer reviews
 ])
   .then(([shop, data, customData, slideData, reviewData]) => {
     settings = shop;
@@ -890,9 +963,10 @@ Promise.all([
     try { setupReviews(reviewData); } catch (error) { console.error(error); }
     showFilters();
     showProducts();
+    try { showFeatured(); } catch (error) { console.error(error); }
     $("#status").textContent = products.length ? "" : "No products yet.";
-    route();
-    addEventListener("hashchange", route);
+    upgradeOldLink();
+    render();
   })
   .catch((error) => {
     console.error(error);
