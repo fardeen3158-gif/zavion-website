@@ -5,15 +5,42 @@
   "delivery": "2 to 3 weeks, depending on the order",
   "instructions": "Choose the product you want us to make.\nPick the leather type (cow, goat or lamb), a leather sample and a colour.\nWrite your size, measurements, initials to engrave or any other details in the notes.\nTap the button to send your order to us on WhatsApp.\nWe will reply to confirm the design, price and delivery date before we start making it.",
   "types": [
-    { "name": "Wallet", "leather_for": "bags" },
-    { "name": "Card Holder", "leather_for": "bags" },
-    { "name": "Belt", "leather_for": "bags" },
-    { "name": "Ladies Bag", "leather_for": "bags" },
-    { "name": "Backpack", "leather_for": "bags" },
-    { "name": "Travel Bag", "leather_for": "bags" },
-    { "name": "Key Ring", "leather_for": "bags" },
-    { "name": "Jacket", "leather_for": "jackets" },
-    { "name": "Something else", "leather_for": "all" }
+    {
+      "name": "Wallet",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Card Holder",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Belt",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Ladies Bag",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Backpack",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Travel Bag",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Key Ring",
+      "leather_for": "bags"
+    },
+    {
+      "name": "Jacket",
+      "leather_for": "jackets"
+    },
+    {
+      "name": "Something else",
+      "leather_for": "all"
+    }
   ],
   "kinds": [
     {
@@ -52,24 +79,64 @@
       "for": "bags"
     },
     {
-      "name": "Smooth Nappa",
-      "image": "",
+      "name": "Smooth Soft Lamb Leather ",
       "description": "Butter-soft and smooth, the classic jacket finish.",
       "for": "jackets"
     },
     {
       "name": "Vintage Distressed",
-      "image": "",
       "description": "Washed, worn-in look that gets better with age.",
       "for": "jackets"
+    },
+    {
+      "name": "Full-Grain Leather",
+      "image": "/media/WhatsApp Image 2026-12-19 at 12.24.25.jpeg",
+      "description": "Full Grain Cow Leather ",
+      "for": "bags"
+    },
+    {
+      "name": "Crocodile Print",
+      "image": "/media/WhatsApp Image 2026-12-19 at 12.24.26 (2).jpeg",
+      "description": "Embossed crocodile pattern cow leather",
+      "for": "bags"
+    },
+    {
+      "name": "Suede Leather",
+      "image": "/media/WhatsApp Image 2026-12-19 at 12.24.26 (4).jpeg",
+      "description": "Soft, velvet-like surface cow leather ",
+      "for": "all"
+    },
+    {
+      "name": "Oiled Pull Up ",
+      "image": "/media/6zV7raqMpGeAa2up_fu8bjC-WVeJ2SMnvO_M7ypxZr3V5CG6WZKmDs4mPJnVKLA6NwMnnbaoVV5dRrBs-6Zgy5U1Ao-cUXBIqCBtCaWhVuR0MNKlJvgCSyrNdEp_gQmQUGTi0uT6GsMuEDRCo-qYgqGk1JnTtcNFoGMx1L64u1CCA-wqvDqqa194Nri_FObq.jpeg",
+      "description": "Oiled Pull Up Cow Leather ",
+      "for": "bags"
     }
   ],
   "colours": [
-    { "name": "Black", "hex": "#1b1714" },
-    { "name": "Dark Brown", "hex": "#4a2c1d" },
-    { "name": "Chocolate", "hex": "#6b3a26" },
-    { "name": "Tan", "hex": "#b06a32" },
-    { "name": "Maroon", "hex": "#5e1b22" },
-    { "name": "Navy", "hex": "#1f2a44" }
+    {
+      "name": "Black",
+      "hex": "#1b1714"
+    },
+    {
+      "name": "Dark Brown",
+      "hex": "#4a2c1d"
+    },
+    {
+      "name": "Chocolate",
+      "hex": "#6b3a26"
+    },
+    {
+      "name": "Tan",
+      "hex": "#b06a32"
+    },
+    {
+      "name": "Maroon",
+      "hex": "#5e1b22"
+    },
+    {
+      "name": "Navy",
+      "hex": "#1f2a44"
+    }
   ]
 }
