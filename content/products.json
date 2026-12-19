@@ -170,6 +170,18 @@
       "description": "Crafted with a premium leather finish, this elegant duffle bag combines timeless style with everyday functionality. Perfect for travel, business trips, and weekend getaways.\n\nCarry Confidence. Travel in Luxury. Choose Zavion.",
       "soldout": false,
       "hidden": false
+    },
+    {
+      "name": "VERON — The Urban Leather Backpack ",
+      "price": 4990,
+      "category": "Bag Pack ",
+      "image": "/media/Gemini_Generated_Image_f0541cb934c57003.jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_6e090d3e923fd042.jpeg"
+      ],
+      "description": "VERON was imagined for people who move with purpose, value simplicity, and appreciate the beauty of fine craftsmanship.\n\nCrafted in a rich chocolate-brown leather finish, it features a spacious main compartment, a front utility pocket, secure zip closures, and practical side storage. Its distinctive silhouette and elegant detailing make it an ideal companion for work, travel, and everyday adventures.\n\nVERON – Made for Every Journey.",
+      "soldout": false,
+      "hidden": false
     }
   ]
 }
