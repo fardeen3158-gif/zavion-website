@@ -211,16 +211,17 @@
       "hidden": false
     },
     {
-      "name": "Zavion – Forest Green Bifold Wallet",
+      "name": "Zavion Executive – Espresso Chocolate Bifold Wallet",
       "price": 1000,
       "category": "Wallet",
-      "image": "/media/wallet_green_1a.jpeg",
+      "image": "/media/Wallet_brown_1a.jpeg",
       "gallery": [
-        "/media/wallet_green_1b.jpeg",
-        "/media/wallet_green_1c.jpeg",
-        "/media/wallet_green_1d.jpeg"
+        "/media/Wallet_brown_1b.jpeg",
+        "/media/Wallet_brown_1c.jpeg",
+        "/media/Wallet_brown_1d.jpeg",
+        "/media/Wallet_brown_1collage.jpeg"
       ],
-      "description": "Redefine everyday sophistication with the Zavion Premium Wallet. Crafted with a 100% Genuine leather finish, elegant forest-green tone and precision stitching, this minimalist bifold wallet combines timeless style with everyday functionality. A statement of understated luxury for the modern gentleman.",
+      "description": "Designed for the modern gentleman, the Zavion Executive Wallet combines timeless elegance with everyday functionality. Featuring a 100% Genuine brown leather finish, multiple card slots, a dedicated ID window and a spacious cash compartment, it delivers sophistication in every detail.",
       "soldout": false,
       "featured": false,
       "hidden": false
