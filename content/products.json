@@ -11,6 +11,7 @@
       ],
       "description": "\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 30,
       "discount_type": "percent"
@@ -22,6 +23,7 @@
       "image": "/media/ladies-bag.jpg",
       "description": "Sample product 2.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount_type": "percent"
     },
@@ -32,6 +34,7 @@
       "image": "/media/key-rings.jpeg",
       "description": "Genuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount_type": "percent"
     },
@@ -46,6 +49,7 @@
       ],
       "description": "Travel in style with the Zavion Heritage Leather Duffle Bag. Crafted with a premium leather finish in an elegant chocolate-brown shade and Croc textured , this bag combines timeless sophistication with everyday practicality. Featuring a spacious main compartment, a stylish front pocket, durable handles, and a refined design, it is perfect for business trips, weekend getaways, and everyday travel.\nZavion – Where Elegance Meets Functionality.",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 15,
       "discount_type": "percent"
@@ -57,6 +61,7 @@
       "image": "/media/Giftbox_1a.webp",
       "description": "Sample product 5.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 20,
       "discount_type": "percent"
@@ -72,6 +77,7 @@
       ],
       "description": "Genuine leather, hand finished with stitched edges. ",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 12,
       "discount_type": "percent"
@@ -87,6 +93,7 @@
       ],
       "description": "100% Genuine Cow Leather. Experience the look and feel of luxury at just a fraction of the price — approximately 10% of high-end designer bag pricing.\n\nClassic. Chic. Effortlessly timeless.\n\nAvailable for pre-order at ZAVION.",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -100,6 +107,7 @@
       ],
       "description": "100% Genuine Leather – Premium quality, durable, and stylish\n\n3 Main Compartments + 1 Front Pocket – Easily organizes laptop, files, and essentials\n\n2-Inch Middle Extender Chain – Instantly expands 2 inches extra for emergencies\n\nPerfect for Work, Travel & Daily Use – Compact enough for commutes, spacious for travel",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 10,
       "discount_type": "percent"
@@ -115,6 +123,7 @@
       ],
       "description": "Premium Croc-Embossed Leather – Rich, glossy texture that stands out\n\nSpacious Interior – Easily fits a tablet, laptop, makeup pouch, and daily essentials\n\nSecure Top Zip Closure – Keeps all your belongings safe on the go\n\nComfortable Shoulder Straps – Perfect length for effortless all-day carrying",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -127,6 +136,7 @@
       ],
       "description": "Crafted from 100% premium original cow leather, this luxury 2-piece set features a structured top-handle handbag and a matching slim ladies' wallet. With a rich pebbled texture, elegant gold turn-lock clasp, and signature Zavion emblem, it brings effortless elegance and organised storage to work, parties, and everyday wear.\nHighlights:\n-100% Premium Grain Cow Leather – Naturally luxurious, rich texture, and highly durable\n-Complete 2-Piece Set – Includes a structured luxury handbag and a matching slim wallet\n-Signature Gold Hardware – Elegant gold-toned turn-lock clasp and accents",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -140,6 +150,7 @@
       ],
       "description": "Crafted from 100% genuine crocodile-embossed leather, this structured tote blends bold texture with executive elegance. Features dual rolled top handles, a secure zip closure, and a spacious interior that easily fits daily essentials. Perfect for work, travel, and formal events.\nHighlights:\n100% Genuine Croco-Embossed Leather – Rich, sculpted texture with a durable luxury finish\n\nStructured & Spacious Silhouette – Easily holds a laptop, files, and daily essentials\n\nRolled Top Handles with Keeper Strap – Comfortable grip and polished executive styling\n\nSecure Zip-Top Closure – Keeps valuables safe while on the move",
       "soldout": false,
+      "featured": false,
       "hidden": false,
       "discount": 5,
       "discount_type": "percent"
@@ -156,6 +167,7 @@
       ],
       "description": "PREMIUM CUSTOM LAMB LEATHER JACKET\n\nCrafted from 100% genuine lamb leather, designed to reflect your individuality. Customize every detail — size, colour, fit and design — exactly the way you envision it.\n\nYour style. Your vision. Exclusively ZAVION. 🖤",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -169,6 +181,7 @@
       ],
       "description": "Crafted with a premium leather finish, this elegant duffle bag combines timeless style with everyday functionality. Perfect for travel, business trips, and weekend getaways.\n\nCarry Confidence. Travel in Luxury. Choose Zavion.",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -181,6 +194,7 @@
       ],
       "description": "VERON was imagined for people who move with purpose, value simplicity, and appreciate the beauty of fine craftsmanship.\n\nCrafted in a rich chocolate-brown leather finish, it features a spacious main compartment, a front utility pocket, secure zip closures, and practical side storage. Its distinctive silhouette and elegant detailing make it an ideal companion for work, travel, and everyday adventures.\n\nVERON – Made for Every Journey.",
       "soldout": false,
+      "featured": false,
       "hidden": false
     },
     {
@@ -193,6 +207,22 @@
       ],
       "description": "Some accessories are simply made to carry your belongings. Others become part of your identity.\n\nVERON was imagined for people who move with purpose, value simplicity, and appreciate the beauty of fine craftsmanship.\n\nInspired by the balance between timeless elegance and modern urban life, this backpack represents a philosophy: carry less clutter, move with confidence, and make every journey meaningful.\n\nVERON – Made for Every Journey.",
       "soldout": false,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "name": "Zavion – Forest Green Bifold Wallet",
+      "price": 1000,
+      "category": "Wallet",
+      "image": "/media/wallet_green_1a.jpeg",
+      "gallery": [
+        "/media/wallet_green_1b.jpeg",
+        "/media/wallet_green_1c.jpeg",
+        "/media/wallet_green_1d.jpeg"
+      ],
+      "description": "Redefine everyday sophistication with the Zavion Premium Wallet. Crafted with a 100% Genuine leather finish, elegant forest-green tone and precision stitching, this minimalist bifold wallet combines timeless style with everyday functionality. A statement of understated luxury for the modern gentleman.",
+      "soldout": false,
+      "featured": false,
       "hidden": false
     }
   ]
