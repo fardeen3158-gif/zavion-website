@@ -61,7 +61,7 @@
       "image": "/media/Giftbox_1a.webp",
       "description": "Sample product 5.\nGenuine leather, hand finished with stitched edges. Replace this text with your own description.",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false,
       "discount": 20,
       "discount_type": "percent"
@@ -93,7 +93,7 @@
       ],
       "description": "100% Genuine Cow Leather. Experience the look and feel of luxury at just a fraction of the price — approximately 10% of high-end designer bag pricing.\n\nClassic. Chic. Effortlessly timeless.\n\nAvailable for pre-order at ZAVION.",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
@@ -107,7 +107,7 @@
       ],
       "description": "100% Genuine Leather – Premium quality, durable, and stylish\n\n3 Main Compartments + 1 Front Pocket – Easily organizes laptop, files, and essentials\n\n2-Inch Middle Extender Chain – Instantly expands 2 inches extra for emergencies\n\nPerfect for Work, Travel & Daily Use – Compact enough for commutes, spacious for travel",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false,
       "discount": 10,
       "discount_type": "percent"
@@ -150,7 +150,7 @@
       ],
       "description": "Crafted from 100% genuine crocodile-embossed leather, this structured tote blends bold texture with executive elegance. Features dual rolled top handles, a secure zip closure, and a spacious interior that easily fits daily essentials. Perfect for work, travel, and formal events.\nHighlights:\n100% Genuine Croco-Embossed Leather – Rich, sculpted texture with a durable luxury finish\n\nStructured & Spacious Silhouette – Easily holds a laptop, files, and daily essentials\n\nRolled Top Handles with Keeper Strap – Comfortable grip and polished executive styling\n\nSecure Zip-Top Closure – Keeps valuables safe while on the move",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false,
       "discount": 5,
       "discount_type": "percent"
@@ -167,7 +167,7 @@
       ],
       "description": "PREMIUM CUSTOM LAMB LEATHER JACKET\n\nCrafted from 100% genuine lamb leather, designed to reflect your individuality. Customize every detail — size, colour, fit and design — exactly the way you envision it.\n\nYour style. Your vision. Exclusively ZAVION. 🖤",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
@@ -181,7 +181,7 @@
       ],
       "description": "Crafted with a premium leather finish, this elegant duffle bag combines timeless style with everyday functionality. Perfect for travel, business trips, and weekend getaways.\n\nCarry Confidence. Travel in Luxury. Choose Zavion.",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
