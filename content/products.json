@@ -267,6 +267,21 @@
       "soldout": false,
       "featured": false,
       "hidden": false
+    },
+    {
+      "name": "ZAVION Premium Brown Leather Bifold Wallet ",
+      "price": 1250,
+      "category": "Wallet",
+      "image": "/media/Wallet_chocolate2a.jpeg",
+      "gallery": [
+        "/media/Wallet_chocolate2b.jpeg",
+        "/media/Wallet_chocolate2e.jpeg",
+        "/media/Wallet_chocolate_2collage.jpeg"
+      ],
+      "description": "Crafted where perfection meets quiet elegance, this ZAVION bifold wallet balances refined minimalism with everyday function. Rich brown leather, clean tonal stitching, and an asymmetrical front slip pocket frame a disciplined interior—six card slots, an ID window, and dual bill compartments—built to develop a rich patina with every mile you carry it.\n\nColor: Rich brown (warm tan/suede-toned bill compartment lining)\nMaterial: Smooth 100% Genuine leather exterior with textured finish inner lining",
+      "soldout": false,
+      "featured": false,
+      "hidden": false
     }
   ]
 }
