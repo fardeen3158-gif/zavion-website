@@ -254,6 +254,19 @@
       "soldout": false,
       "featured": true,
       "hidden": false
+    },
+    {
+      "name": "Zavion – Forest Green Leather Card Holder",
+      "price": 650,
+      "category": "Wallet",
+      "image": "/media/Cardholder_BottleGreen1a.jpeg",
+      "gallery": [
+        "/media/Cardholder_BottleGreen1b.jpeg"
+      ],
+      "description": "Pure leather, pocket-sized elegance! Crafted with a rich forest-green pebbled finish, precision stitching, and slim compartments to keep your essentials neatly organized—it’s the perfect little treat for yourself or someone special.",
+      "soldout": false,
+      "featured": false,
+      "hidden": false
     }
   ]
 }
