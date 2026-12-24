@@ -282,6 +282,21 @@
       "soldout": false,
       "featured": false,
       "hidden": false
+    },
+    {
+      "name": "ZAVION Obsidian  The Embossed Black Bifold Wallet",
+      "price": 1250,
+      "category": "Wallet",
+      "image": "/media/wallet_black_1a_1.jpeg",
+      "gallery": [
+        "/media/wallet_black_1c_1.jpeg",
+        "/media/wallet_black_1d_1.jpeg",
+        "/media/wallet_black_1b_1.jpeg"
+      ],
+      "description": "culpted in deep black relief, ZAVION Obsidian carries a flowing, organic texture that shifts with the light and rewards the touch. Inside, a refined pebbled finish frames card slots on both sides and a clear-view ID window, all finished with tonal black stitching and softly rounded corners.\nDark by nature. Deep by design.",
+      "soldout": false,
+      "featured": false,
+      "hidden": false
     }
   ]
 }
