@@ -297,6 +297,22 @@
       "soldout": false,
       "featured": false,
       "hidden": false
+    },
+    {
+      "name": "ZAVION DELUX Snakeskin-Print Top-Handle Bag",
+      "price": 3990,
+      "category": "Ladies Bag",
+      "image": "/media/Gemini_Generated_Image_30436f4702b1ba2b.jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_da429a372038a983.jpeg",
+        "/media/Gemini_Generated_Image_ecac8b4805535d63.jpeg",
+        "/media/Gemini_Generated_Image_f174692065f57ab5.jpeg",
+        "/media/Gemini_Generated_Image_7cda5f67cc654bf1.jpeg"
+      ],
+      "description": "An export-quality, structured handbag crafted from 100% genuine leather with a glossy python snake-printed finish. Features a gold-tone turn-lock clasp, back zip pocket, detachable strap, and a dark patterned interior with zippered compartments",
+      "soldout": false,
+      "featured": false,
+      "hidden": false
     }
   ]
 }
