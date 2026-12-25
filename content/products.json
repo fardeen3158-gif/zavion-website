@@ -280,7 +280,7 @@
       ],
       "description": "Crafted where perfection meets quiet elegance, this ZAVION bifold wallet balances refined minimalism with everyday function. Rich brown leather, clean tonal stitching, and an asymmetrical front slip pocket frame a disciplined interior—six card slots, an ID window, and dual bill compartments—built to develop a rich patina with every mile you carry it.\n\nColor: Rich brown (warm tan/suede-toned bill compartment lining)\nMaterial: Smooth 100% Genuine leather exterior with textured finish inner lining",
       "soldout": false,
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
@@ -338,6 +338,18 @@
         "/media/Gemini_Generated_Image_dddcfb3219a6c209.jpeg"
       ],
       "description": "An export-quality bifold wallet crafted with a natural leopard-spotted hair-on-hide exterior and smooth black leather edge binding. Compact, tactile, and built for everyday carry with clean stitching and natural spot variation.",
+      "soldout": false,
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "name": "Python-Printed Bifold Wallet",
+      "price": 1300,
+      "category": "Wallet",
+      "image": "/media/Gemini_Generated_Image_cb96ef01c745c3c5.jpeg",
+      "gallery": [
+        "/media/Gemini_Generated_Image_082f06109ff39d26.jpeg"
+      ],
       "soldout": false,
       "featured": false,
       "hidden": false
