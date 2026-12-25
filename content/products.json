@@ -313,6 +313,21 @@
       "soldout": false,
       "featured": false,
       "hidden": false
+    },
+    {
+      "name": "Signature Leather Belt Lineup",
+      "price": 1080,
+      "category": "Belt",
+      "image": "/media/WhatsApp Image 2026-12-25 at 14.13.56.jpeg",
+      "gallery": [
+        "/media/WhatsApp Image 2026-12-25 at 14.13.58.jpeg",
+        "/media/WhatsApp Image 2026-12-25 at 14.13.57 (2).jpeg",
+        "/media/WhatsApp Image 2026-12-25 at 14.13.57 (1).jpeg"
+      ],
+      "description": "Six distinct textures, one sharp finish—from python-patterned cream and warm tan croc/woven finishes to deep black croc, two-tone racing stripe, and rich espresso leather. Built for everyday wear, smart-casual looks, and effortless gifting. DM or tap to order.\n",
+      "soldout": false,
+      "featured": false,
+      "hidden": false
     }
   ]
 }
