@@ -1,4 +1,4 @@
-/* Zavion Website 2.0.1 */
+/* Zavion Website 2.0.2 */
 :root {
   --bg:#f7f3ec; --ink:#1c140f; --muted:#77695d; --gold:#b39160; --line:#e0d6c6;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:Jost,system-ui,-apple-system,sans-serif;
@@ -302,6 +302,7 @@ footer { padding:36px 20px; text-align:center; background:#140e0a; color:#a8998a
 .pv-order { margin-top:18px; }
 .pv-info { padding-top:10px; }
 .pv-cat { font-size:.72rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); }
+.pv-cat a { text-decoration:none; } .pv-cat a:hover { text-decoration:underline; text-underline-offset:4px; }
 .pv-name { margin:12px 0 0; font-size:clamp(2.2rem,4.4vw,3.4rem); }
 .pv-price { margin:16px 0 0; font:500 1.7rem var(--serif); color:var(--ink); letter-spacing:.02em; }
 .rule { display:block; width:56px; height:1px; margin:28px 0; background:var(--gold); }
