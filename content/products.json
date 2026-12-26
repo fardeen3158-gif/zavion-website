@@ -364,6 +364,18 @@
       "soldout": false,
       "featured": false,
       "hidden": false
+    },
+    {
+      "name": "ZAVION Executive Trio Leather Gift Box",
+      "price": 3000,
+      "category": "Gift Box",
+      "image": "/media/gift-set _2.png",
+      "description": "An export-quality, thoughtfully curated gift set handcrafted from 100% genuine leather in rich complementary tones of cognac tan, mocha brown, and warm chestnut. Presented in a premium matte black gift box with precision-fitted protective foam, this 3-piece collection brings together essential everyday accessories:\n\nTop Left: Croc-embossed tan leather long continental/travel wallet with rich natural grain texture and ample currency/card organization.\n\nBottom Left: Pebbled mocha-brown textured leather flap-over travel wallet/organizer with a smooth curved closure.\n\nRight: Dual-tone compact leather key holder / card wallet with contrasting tan and mocha stitching.",
+      "soldout": false,
+      "featured": false,
+      "hidden": false,
+      "discount": 10,
+      "discount_type": "percent"
     }
   ]
 }
