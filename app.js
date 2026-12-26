@@ -1,4 +1,4 @@
-// Zavion Website 2.0.1
+// Zavion Website 2.0.2
 // Product and shop data come from content/*.json, which Pages CMS edits.
 const HOME_TITLE = document.title; // the title written in index.html, used for search results
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -9,6 +9,8 @@ let settings = {};
 let products = [];
 const bySlug = new Map();
 const state = { category: "", q: "", page: 1 };
+// Each category has its own address: "Travel Bag" → /collection/travel-bag
+const catSlug = (name) => String(name || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 let view = null;      // "home" | "shop" | "custom" | "reviews" | "product"
 let depth = 0;        // product pages opened in a row (for the Back button)
 
@@ -132,7 +134,7 @@ function showPager(pages) {
   const pager = $("#pager");
   pager.hidden = pages < 2;
   if (pages < 2) return pager.replaceChildren();
-  const go = (n) => { state.page = n; showProducts(true); };
+  const go = (n) => { state.page = n; showProducts(true); syncShopUrl(); };
   const button = (label, n, extra = "") => {
     const b = element("button", extra, label);
     b.type = "button";
@@ -177,9 +179,9 @@ function showFilters() {
     button.type = "button";
     button.dataset.category = category;
     button.addEventListener("click", () => {
-      state.category = category;
-      state.page = 1;
-      showProducts();
+      if (category === state.category && state.page === 1) return;
+      // Go to the category's own address, e.g. /collection/wallet; the page then shows it.
+      navigate(shopUrl({ category, page: 1 }), { keepScroll: true });
     });
     return button;
   }));
@@ -193,6 +195,7 @@ $("#search").addEventListener("input", (event) => {
     state.q = clean(event.target.value);
     state.page = 1;
     showProducts();
+    syncShopUrl();
   }, 150);
 });
 
@@ -287,7 +290,9 @@ function showProduct(p) {
   $(".pv", root).hidden = false;
 
   showPhotos(p);
-  $(".pv-cat", root).textContent = p.category;
+  const catLink = element("a", "", p.category || "");
+  catLink.href = "/collection/" + catSlug(p.category);
+  $(".pv-cat", root).replaceChildren(...(p.category ? [catLink] : []));
   $(".pv-name", root).textContent = p.name;
   const pvPrice = $(".pv-price", root);
   pvPrice.replaceChildren(element("span", "now", price(p.final)));
@@ -356,6 +361,8 @@ function pathInfo() {
   const path = location.pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
   const match = path.match(/^\/product\/([^/]+)$/);
   if (match) return { page: "product", slug: decodeURIComponent(match[1]) };
+  const cat = path.match(/^\/collection\/([^/]+)$/);
+  if (cat) return { page: "shop", category: decodeURIComponent(cat[1]).toLowerCase() };
   return { page: PAGES[path] || "missing" };
 }
 
@@ -375,11 +382,50 @@ function pageAllowed(page) {
   return page !== "missing";
 }
 
-function navigate(url) {
+function navigate(url, { keepScroll = false } = {}) {
   // Remember where the visitor was on this page, so Back returns to the same spot.
   history.replaceState({ ...(history.state || {}), scroll: scrollY }, "");
-  history.pushState({ scroll: 0, fresh: true }, "", url);
+  history.pushState(keepScroll ? { scroll: scrollY, fresh: false } : { scroll: 0, fresh: true }, "", url);
   render();
+}
+
+// The Collection address for what is showing now: /collection/wallet?page=2&q=croc
+function shopUrl({ category = state.category, page = state.page, q = state.q } = {}) {
+  const params = new URLSearchParams();
+  if (page > 1) params.set("page", page);
+  if (q) params.set("q", q);
+  const query = params.toString();
+  return "/collection" + (category ? "/" + catSlug(category) : "") + (query ? "?" + query : "");
+}
+// Update the address without adding a Back step (page numbers and search).
+function syncShopUrl() {
+  if (view !== "shop") return;
+  history.replaceState(history.state, "", shopUrl());
+  shopTitle();
+}
+function shopTitle() {
+  const brand = settings.brand || "Zavion";
+  document.title = state.category ? `${state.category} — ${brand}` : `The Collection — ${brand}`;
+  $('link[rel="canonical"]')?.setAttribute("href", SITE + "/collection" + (state.category ? "/" + catSlug(state.category) : ""));
+}
+
+// Read the category, page number and search from the address (so a reload keeps them).
+function readShopUrl(info) {
+  const params = new URLSearchParams(location.search);
+  let category = "";
+  if (info.category) {
+    category = [...new Set(products.map((p) => p.category).filter(Boolean))].find((c) => catSlug(c) === info.category) || "";
+    if (!category) history.replaceState(history.state, "", "/collection" + location.search); // unknown category
+  }
+  const page = Math.max(1, parseInt(params.get("page"), 10) || 1);
+  const q = clean(params.get("q") || "");
+  if (category !== state.category || page !== state.page || q !== state.q) {
+    state.category = category;
+    state.page = page;
+    state.q = q;
+    $("#search").value = q;
+    showProducts();
+  }
 }
 
 function render() {
@@ -411,21 +457,17 @@ function render() {
   }
   view = page;
 
-  // Opening the Collection from a button or the menu shows all products from the first page.
-  // (Coming back with the Back button keeps the filter and page the visitor had.)
-  if (page === "shop" && saved.fresh && previous !== "shop" && (state.category || state.q || state.page !== 1)) {
-    state.category = "";
-    state.q = "";
-    state.page = 1;
-    $("#search").value = "";
-    showProducts();
-  }
+  // The Collection shows whatever the address says: /collection = all, /collection/wallet = wallets.
+  if (page === "shop") readShopUrl(info);
 
   if (page === "product") showProduct(bySlug.get(info.slug));
+  else if (page === "shop") shopTitle();
   else document.title = page === "home" ? HOME_TITLE : `${PAGE_TITLES[page]} — ${settings.brand || "Zavion"}`;
 
-  const path = page === "product" ? `/product/${encodeURIComponent(info.slug)}` : PAGE_PATHS[page];
-  $('link[rel="canonical"]')?.setAttribute("href", SITE + path);
+  if (page !== "shop") {
+    const path = page === "product" ? `/product/${encodeURIComponent(info.slug)}` : PAGE_PATHS[page];
+    $('link[rel="canonical"]')?.setAttribute("href", SITE + path);
+  }
   for (const link of $$("#site-nav a")) {
     if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -455,7 +497,8 @@ document.addEventListener("click", (e) => {
     document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
     return;
   }
-  if (url.pathname + url.hash !== location.pathname + location.hash) navigate(url.pathname + url.hash);
+  const target = url.pathname + url.search + url.hash;
+  if (target !== location.pathname + location.search + location.hash) navigate(target);
 });
 addEventListener("popstate", render);
 
