@@ -376,6 +376,18 @@
       "hidden": false,
       "discount": 10,
       "discount_type": "percent"
+    },
+    {
+      "name": "ZAVION Pebble Leather 3-Piece Gift Set (Wallet, Belt & Key Holder)",
+      "price": 2800,
+      "category": "Gift Box",
+      "image": "/media/Gift-set-belt-wallet-3.png",
+      "description": "An export-quality 3-piece gifting set crafted from 100% genuine leather—combining a pebbled zip-around wallet, a smooth black automatic-buckle belt, and a matching zippered key holder in a structured presentation box—ready for corporate gifting, birthdays, anniversaries, weddings, and loved ones",
+      "soldout": false,
+      "featured": false,
+      "hidden": false,
+      "discount": 10,
+      "discount_type": "percent"
     }
   ]
 }
