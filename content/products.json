@@ -363,7 +363,9 @@
       "description": "An gift box in matte black croc-embossed leather—pairing a bifold wallet, long wallet, and belt with a brushed metal buckle—designed to impress for corporate gifting, birthdays, anniversaries, weddings, and loved ones.",
       "soldout": false,
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "discount": 5,
+      "discount_type": "percent"
     },
     {
       "name": "ZAVION Executive Trio Leather Gift Box",
